@@ -1,0 +1,4 @@
+cc -Wall -Wextra -Werror
+
+ar to compile
+libft.a in root
