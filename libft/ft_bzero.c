@@ -14,6 +14,16 @@
 #include <stdio.h>
 #include <string.h>
 
+
+
+void bzero(void * s, size_t n)
+{
+  char * c = s; // Can't work with void *s directly.
+  size_t i;
+  for (i = 0; i < n; ++i)
+    c[i] = '\0';
+}
+
 void	ft_bzero(void *s, size_t n)
 {
 
