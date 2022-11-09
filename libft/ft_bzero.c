@@ -14,41 +14,30 @@
 #include <stdio.h>
 #include <string.h>
 
-
-
-void bzero(void * s, size_t n)
-{
-  char * c = s; // Can't work with void *s directly.
-  size_t i;
-  for (i = 0; i < n; ++i)
-    c[i] = '\0';
-}
-
 void	ft_bzero(void *s, size_t n)
 {
-
-
-
-	unsigned char *ptr;
+	unsigned char	*ptr;
 	size_t	i;
 
-	ptr = b;
+	ptr = s;
 	i = 0;
-	while (i < len)
+	while (i < n)
 	{
-		ptr[i] = 0;
+		ptr[i] = '\0';
 		i++;
 	}
-	return (b);
 }
 
 int main ()
 {
-  char str[] = "almost every programmer should know bzero!";
-  char str2[] = "almost every programmer should know bzero!";
-  int replace = '-';
-  int len = 9;
-  printf("Real: %s\n", bzero(str,replace,len));
-  printf("Mine: %s", ft_bzero(str,replace,len));
+  char str_og[] = "almost every programmer should know bzero!";
+  char str_cp[] = "almost every programmer should know bzero!";
+  int len = 1;
+
+  bzero(str_og, len);
+  ft_bzero(str_cp, len);
+
+  printf("Real: %s\n",str_og);
+  printf("Mine: %s", str_cp);
   return 0;
 }
