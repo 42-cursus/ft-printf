@@ -16,14 +16,14 @@
 
 void	ft_bzero(void *s, size_t n)
 {
-	unsigned char	*ptr;
+	//unsigned char	*ptr;
 	size_t	i;
 
-	ptr = s;
+	//ptr = s;
 	i = 0;
 	while (i < n)
 	{
-		ptr[i] = '\0';
+		((unsigned char*)s)[i] = '\0';
 		i++;
 	}
 }
@@ -32,7 +32,7 @@ int main ()
 {
   char str_og[] = "almost every programmer should know bzero!";
   char str_cp[] = "almost every programmer should know bzero!";
-  int len = 1;
+  int len = 0;
 
   bzero(str_og, len);
   ft_bzero(str_cp, len);

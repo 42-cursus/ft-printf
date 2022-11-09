@@ -14,14 +14,14 @@
 #include <stdio.h>
 #include <string.h>
 
-// Copies n bytes from src to dest
+// Copies n bytes from src to dst
 // memory must not overlap
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
 	char		*ptd;
 	const char	*pts;
 	int			i;
-	ptd = dest;
+	ptd = dst;
 	pts = src;
 
 	i = 0;
@@ -31,7 +31,8 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 	// printf("pts[i]=%c\n", pts[i]);
 	while (i < n)
 	{
-		ptd[i] = pts[i];
+		//ptd[i] = pts[i];
+		((char *) dst)[i] = ((char *)src)[i];
 		i++;
 	}
 	return (ptd);
