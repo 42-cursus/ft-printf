@@ -28,7 +28,7 @@ size_t	ft_strlen(const char *s)
 
 int main(void)
 {
-	char *str = "wohwoudhwuoigbiyawgigwaiydgwaugiwag";
+	char *str = "wohwoudhwuoigbiwadawdawdawdawyawgigwaiydgwaugiwag";
 
 	printf("Real: %lu\n", strlen(str));
 	printf("Mine: %lu", ft_strlen(str));
