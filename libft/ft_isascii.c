@@ -21,7 +21,7 @@ int	ft_isascii(int c)
 	return (0);
 }
 
-int main(int argc, char const *argv[])
+int main(void)
 {
 	char c = 0;
 
