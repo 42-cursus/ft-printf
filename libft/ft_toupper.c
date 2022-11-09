@@ -22,7 +22,7 @@ int		ft_toupper(int c)
 
 int	main ()
 {
-	int	ltr = '0';
+	int	ltr = 'a';
 
 	printf("\nReal:\n\treturn \t= %d\n", toupper(ltr));
 	printf("\nMine:\n\treturn \t= %d", ft_toupper(ltr));
