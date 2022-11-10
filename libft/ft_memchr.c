@@ -14,12 +14,20 @@
 #include <stdio.h>
 #include <string.h>
 
+int	ft_isascii(int c)
+{
+	if (c >= 0 && c <= 127)
+		return (1);
+	return (0);
+}
+
+
 void	*ft_memchr(const void *s, int c, size_t n)
 {
 	int	i;
 
 	i = 0;
-	while (((char *)s)[i] && i < n)
+	while (ft_isascii(((char *)s)[i]) && i < n)
 	{
 		if (((char *)s)[i] == (unsigned char)c)
 			return (&((char *)s)[i]);
@@ -31,7 +39,7 @@ void	*ft_memchr(const void *s, int c, size_t n)
 int	main ()
 {
 	char	chr = 'i';
-	char	string[] = "qwertyuiop";
+	char	string[] = "qwer\0tyuiop";
 	size_t	n = 10;
 
 	printf("\nReal:\n\treturn\t= %s\n", memchr(string, chr, n));
