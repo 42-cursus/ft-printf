@@ -1,9 +1,7 @@
 NAME = libft.a
-
 CC = gcc
-
 CFLAGS = -Wall -Wextra -Werror
-
+OBJ = $(SRC:.c=.o)
 SRC = main.c \
 	ft_atoi.c \
 	ft_isalpha.c \
@@ -28,15 +26,16 @@ SRC = main.c \
 	ft_strncmp.c \
 	ft_tolower.c
 
-OBJ = $(SRC:.c=.o)
+
+%.o : %.c
+	$(CC) -o $@ -c $<
 
 all: $(NAME)
 
 $(NAME):
 	$(CC) $(CFLAGS) -o $(NAME) $(SRC)
 
-
-
+prog
 
 clean:
 	rm -f *.o
