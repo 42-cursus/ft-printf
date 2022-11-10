@@ -14,3 +14,10 @@
 #include "libft.h"
 #include <stdlib.h>
 #include <stdio.h>
+
+//# get number and tranform to int
+
+int		ft_atoi(const char *str)
+{
+
+}
