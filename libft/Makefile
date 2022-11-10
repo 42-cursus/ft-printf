@@ -28,10 +28,15 @@ SRC = main.c \
 	ft_strncmp.c \
 	ft_tolower.c
 
+OBJ = $(SRC:.c=.o)
+
 all: $(NAME)
 
 $(NAME):
 	$(CC) $(CFLAGS) -o $(NAME) $(SRC)
+
+
+
 
 clean:
 	rm -f *.o
