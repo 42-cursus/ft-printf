@@ -27,26 +27,35 @@ returns
 */
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
-	return(&haystack);
+	int	i;
+	int	j;
+
+	i = 0;
+	if (!needle[i])
+		return ((char *)haystack);
+	while (haystack[i] && i < len)
+	{
+		j = 0;
+		while (needle[j] && needle[j] == haystack[i] && i < len)
+		{
+			if (needle[j + 1] == '\0')
+				return (&((char *)haystack)[i - j]);
+			i++;
+			j++;
+		}
+		//i = i - j + 1;
+		i++;
+	}
+	return (NULL);
 }
 
 int	main ()
 {
-	const char	haytstack[] = "Foo Bar Baz";
-	const char	needle[] = "Bar";
-	int			len = 40;
+	const char	haytstack[] = "Foo BarBaz";
+	const char	needle[] = "Baz";
+	int			len = 7;
 
 	printf("\nReal:\n\treturn \t= %s\n", strnstr(haytstack, needle, len));
 	printf("\nMine:\n\treturn \t= %s", ft_strnstr(haytstack, needle, len));
 	return (0);
 }
-
-/*
-const char *largestring = "Foo Bar Baz";
-const char *smallstring = "Bar";
-char *ptr;
-
-ptr = strstr(largestring, smallstring);
-
--> returns Bar Baz
-*/
