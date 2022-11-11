@@ -11,12 +11,10 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
-#include <string.h>
 
 size_t	ft_strlen(const char *s)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (s[i])
@@ -24,14 +22,4 @@ size_t	ft_strlen(const char *s)
 		i++;
 	}
 	return (i);
-}
-
-int main(void)
-{
-	char *str = "wohwoudhwuoigbiwadawdawdawdawyawgigwaiydgwaugiwag";
-
-	printf("Real: %lu\n", strlen(str));
-	printf("Mine: %lu", ft_strlen(str));
-
-	return (0);
 }
