@@ -5,7 +5,6 @@ SRC = ft_atoi.c \
 	ft_isalpha.c \
 	ft_isprint.c \
 	ft_memcpy.c \
-	ft_memset_main.c \
 	ft_strlcpy.c \
 	ft_strnstr.c \
 	ft_toupper.c \

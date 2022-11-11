@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Fri Nov 11 12:55:03 CET 2022
+Fri Nov 11 13:26:02 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -30,19 +30,6 @@ ft_atoi.c:23:1: warning: control reaches end of non-void function [-Wreturn-type
 gcc -o ft_isalpha.o -c ft_isalpha.c
 gcc -o ft_isprint.o -c ft_isprint.c
 gcc -o ft_memcpy.o -c ft_memcpy.c
-gcc -o ft_memset_main.o -c ft_memset_main.c
-ft_memset_main.c:9:2: warning: implicitly declaring library function 'memset' with type 'void *(void *, int, unsigned long)' [-Wimplicit-function-declaration]
-        memset(str_og, replace, len);
-        ^
-ft_memset_main.c:9:2: note: include the header <string.h> or explicitly provide a declaration for 'memset'
-ft_memset_main.c:11:2: warning: implicit declaration of function 'ft_memset' is invalid in C99 [-Wimplicit-function-declaration]
-        ft_memset(str_cp, replace, len);
-        ^
-ft_memset_main.c:13:2: warning: implicitly declaring library function 'printf' with type 'int (const char *, ...)' [-Wimplicit-function-declaration]
-        printf("Real: %s\n", str_og);
-        ^
-ft_memset_main.c:13:2: note: include the header <stdio.h> or explicitly provide a declaration for 'printf'
-3 warnings generated.
 gcc -o ft_strlcpy.o -c ft_strlcpy.c
 gcc -o ft_strnstr.o -c ft_strnstr.c
 gcc -o ft_toupper.o -c ft_toupper.c
@@ -60,13 +47,13 @@ gcc -o ft_memset.o -c ft_memset.c
 gcc -o ft_strlcat.o -c ft_strlcat.c
 gcc -o ft_strncmp.o -c ft_strncmp.c
 gcc -o ft_tolower.o -c ft_tolower.c
-ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_memset_main.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o
 
 $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  26640 Nov 11 12:55 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  24400 Nov 11 13:26 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
