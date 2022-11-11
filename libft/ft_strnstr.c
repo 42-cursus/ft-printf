@@ -14,7 +14,6 @@
 #include <string.h>
 #include <stdio.h>
 
-
 /*
 Locate first occurance of needle in haystack
 search for len character
@@ -27,8 +26,8 @@ returns
 */
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
-	int	i;
-	int	j;
+	size_t	i;
+	size_t	j;
 
 	i = 0;
 	if (!needle[i])
@@ -43,19 +42,19 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 			i++;
 			j++;
 		}
-		//i = i - j + 1;
 		i++;
 	}
 	return (NULL);
 }
 
-int	main ()
-{
-	const char	haytstack[] = "Foo BarBaz";
-	const char	needle[] = "Baz";
-	int			len = 7;
+//i = i - j + 1;
+//int	main ()
+//{
+//	const char	haytstack[] = "Foo BarBaz";
+//	const char	needle[] = "Baz";
+//	int			len = 7;
 
-	printf("\nReal:\n\treturn \t= %s\n", strnstr(haytstack, needle, len));
-	printf("\nMine:\n\treturn \t= %s", ft_strnstr(haytstack, needle, len));
-	return (0);
-}
+//	printf("\nReal:\n\treturn \t= %s\n", strnstr(haytstack, needle, len));
+//	printf("\nMine:\n\treturn \t= %s", ft_strnstr(haytstack, needle, len));
+//	return (0);
+//}
