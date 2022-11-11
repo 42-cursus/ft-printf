@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Fri Nov 11 15:52:29 CET 2022
+Fri Nov 11 16:18:04 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -53,13 +53,13 @@ $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  19720 Nov 11 15:52 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  19112 Nov 11 16:18 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
-= ft_strrchr.c =================================================================
-$> norminette ft_strrchr.c | grep -E '(Error|Warning)'
-$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strrchr.c main.c libft.a -o user_exe
+= ft_strncmp.c =================================================================
+$> norminette ft_strncmp.c | grep -E '(Error|Warning)'
+$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strncmp.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
 $> ./user_exe 01
@@ -99,5 +99,20 @@ Diff OK :D
 = Test 8 ===================================================
 $> ./user_exe 08
 $> diff -U 3 user_output_test08 test08.output
+
+Diff OK :D
+= Test 9 ===================================================
+$> ./user_exe 09
+$> diff -U 3 user_output_test09 test09.output
+
+Diff OK :D
+= Test 10 ==================================================
+$> ./user_exe 10
+$> diff -U 3 user_output_test10 test10.output
+
+Diff OK :D
+= Test 11 ==================================================
+$> ./user_exe 11
+$> diff -U 3 user_output_test11 test11.output
 
 Diff OK :D
