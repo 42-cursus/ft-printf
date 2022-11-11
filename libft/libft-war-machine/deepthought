@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Fri Nov 11 18:49:04 CET 2022
+Fri Nov 11 19:01:10 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -17,6 +17,9 @@ InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault
 
 = libft.h=======================================================================
 $> norminette libft.h | grep -E '(Error|Warning)'
+/Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.h: Error!
+Error: CONSECUTIVE_NEWLINES (line:  42, col:   1):	Consecutive newlines
+Norme check failed
 
 = Compiling libft ==============================================================
 $> make re
@@ -44,19 +47,20 @@ gcc -o ft_strlcat.o -c ft_strlcat.c
 gcc -o ft_strncmp.o -c ft_strncmp.c
 gcc -o ft_tolower.o -c ft_tolower.c
 gcc -o ft_strdup.o -c ft_strdup.c
-ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o
+gcc -o ft_calloc.o -c ft_calloc.c
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o
 
 $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  20544 Nov 11 18:49 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  21584 Nov 11 19:01 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
-= ft_strdup.c ==================================================================
-$> norminette ft_strdup.c | grep -E '(Error|Warning)'
-$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strdup.c main.c libft.a -o user_exe
+= ft_calloc.c ==================================================================
+$> norminette ft_calloc.c | grep -E '(Error|Warning)'
+$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_calloc.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
 $> ./user_exe 01
