@@ -43,14 +43,14 @@ char	*ft_strdup(const char *s1)
 	return (dest);
 }
 
-#include <stdio.h>
-#include <string.h>
-int	main(void)
-{
-	const char str[] = "michel mange \320des grosses saucisess pas cuites";
+//#include <stdio.h>
+//#include <string.h>
+//int	main(void)
+//{
+//	const char str[] = "michel mange \320des grosses saucisess pas cuites";
 
-	printf("\nReal:\n\treturn\t= %s\n", strdup(str));
-	printf("\nMine:\n\treturn\t= %s", ft_strdup(str));
+//	printf("\nReal:\n\treturn\t= %s\n", strdup(str));
+//	printf("\nMine:\n\treturn\t= %s", ft_strdup(str));
 
-	return (0);
-}
+//	return (0);
+//}
