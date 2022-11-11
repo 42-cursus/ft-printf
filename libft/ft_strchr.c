@@ -10,8 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 
 char	*ft_strchr(const char *s, int c)
 {
@@ -24,15 +23,7 @@ char	*ft_strchr(const char *s, int c)
 			return (&((char *)s)[i]);
 		i++;
 	}
-	return (&((char *)s)[i]);
-}
-
-int	main ()
-{
-	char	chr = 'i';
-	char	string[] = "qwertyuiop";
-
-	printf("\nReal:\n\treturn\t= %s\n", strchr(string, chr));
-	printf("\nMine:\n\treturn\t= %s", ft_strchr(string, chr));
-	return (0);
+	if (!c)
+		return (&((char *)s)[i]);
+	return (NULL);
 }
