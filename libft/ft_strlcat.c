@@ -26,9 +26,9 @@
 
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
-	int	i;
-	int src_size;
-	int dst_size;
+	size_t	i;
+	int		src_size;
+	int		dst_size;
 
 	src_size = 0;
 	dst_size = 0;
@@ -47,39 +47,14 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 }
 
 
-int	main ()
-{
-	char	src[] = "0123465789";
-	char	dst_og[] = "qwerty";
-	char	dst_cp[] = "qwerty";
-	int		dstsize = 0;
-
-	printf("\nReal:\n\tdst \t= %s\n\treturn \t= %lu\n", dst_og, strlcat(dst_og, src, dstsize));
-	printf("\nMine:\n\tdst \t= %s\n\treturn \t= %lu", dst_cp, ft_strlcat(dst_cp, src, dstsize));
-	return (0);
-}
-
-
-//unsigned	int	ft_strlcat(char *dest, char *src, unsigned int size)
+//int	main ()
 //{
-//	unsigned int	dest_size;
-//	unsigned int	src_size;
-//	unsigned int	i;
+//	char	src[] = "0123465789";
+//	char	dst_og[] = "qwerty";
+//	char	dst_cp[] = "qwerty";
+//	int		dstsize = 0;
 
-//	dest_size = 0;
-//	src_size = 0;
-//	while (dest[dest_size])
-//		dest_size++;
-//	while (src[src_size])
-//		src_size++;
-//	i = 0;
-//	if (size < dest_size)
-//		return (src_size + size);
-//	while (dest_size + i < size - 1 && i < src_size)
-//	{
-//		dest[dest_size + i] = src[i];
-//		i++;
-//	}
-//	dest[dest_size + i] = '\0';
-//	return (dest_size + src_size);
+//	printf("\nReal:\n\tdst \t= %s\n\treturn \t= %lu\n", dst_og, strlcat(dst_og, src, dstsize));
+//	printf("\nMine:\n\tdst \t= %s\n\treturn \t= %lu", dst_cp, ft_strlcat(dst_cp, src, dstsize));
+//	return (0);
 //}

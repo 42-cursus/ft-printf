@@ -20,11 +20,11 @@ int		ft_tolower(int c)
 	return (c);
 }
 
-int	main ()
-{
-	int	ltr = '1';
+//int	main ()
+//{
+//	int	ltr = '1';
 
-	printf("\nReal:\n\treturn \t= %d\n", tolower(ltr));
-	printf("\nMine:\n\treturn \t= %d", ft_tolower(ltr));
-	return (0);
-}
+//	printf("\nReal:\n\treturn \t= %d\n", tolower(ltr));
+//	printf("\nMine:\n\treturn \t= %d", ft_tolower(ltr));
+//	return (0);
+//}

@@ -10,21 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ctype.h>
-#include <stdio.h>
+#include "libft.h"
 
-int		ft_toupper(int c)
+int	ft_toupper(int c)
 {
 	if (c >= 'a' && c <= 'z')
 		return (c - 32);
 	return (c);
-}
-
-int	main ()
-{
-	int	ltr = 'a';
-
-	printf("\nReal:\n\treturn \t= %d\n", toupper(ltr));
-	printf("\nMine:\n\treturn \t= %d", ft_toupper(ltr));
-	return (0);
 }
