@@ -11,17 +11,11 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <string.h>
-#include <stdio.h>
 
-// copy and null terminate when size > 0
-// take full size of buffer (not just length)
-// size - 1 for null byte
-// src must be null terminated
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
-	int	i;
-	int	src_size;
+	size_t	i;
+	int		src_size;
 
 	i = 0;
 	src_size = 0;
@@ -29,25 +23,11 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 		src_size++;
 	if (dstsize <= 0)
 		return (src_size);
-	while (src[i] && i < dstsize - 1) // -1 for the null termination
+	while (src[i] && i < dstsize - 1)
 	{
 		dst[i] = src[i];
 		i++;
 	}
 	dst[i] = '\0';
 	return (src_size);
-}
-
-int	main ()
-{
-	char	src[] = "0123456789";
-	char	dst_og[] = "qwertyuiop";
-	char	dst_cp[] = "qwertyuiop";
-	int		dstsize = 0;
-
-	strlcpy(dst_og, src, dstsize);
-	ft_strlcpy(dst_cp, src, dstsize);
-	printf("\nReal: %s", dst_og);
-	printf("\nMine: %s", dst_cp);
-	return (0);
 }

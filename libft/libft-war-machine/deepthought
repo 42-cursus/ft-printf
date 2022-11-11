@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Fri Nov 11 13:51:46 CET 2022
+Fri Nov 11 14:09:15 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -53,16 +53,13 @@ $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  23512 Nov 11 13:51 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  22632 Nov 11 14:09 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
-= ft_memmove.c =================================================================
-$> norminette ft_memmove.c | grep -E '(Error|Warning)'
-..//ft_memmove.c: Error!
-Error: SPACE_AFTER_KW       (line:  24, col:  11):	Missing space after keyword
-Norme check failed
-$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_memmove.c main.c libft.a -o user_exe
+= ft_strlcpy.c =================================================================
+$> norminette ft_strlcpy.c | grep -E '(Error|Warning)'
+$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strlcpy.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
 $> ./user_exe 01
@@ -77,15 +74,8 @@ Diff OK :D
 = Test 3 ===================================================
 $> ./user_exe 03
 $> diff -U 3 user_output_test03 test03.output
---- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memmove/user_output_test03	2022-11-11 13:51:48.000000000 +0100$
-+++ /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memmove/test03.output	2022-11-09 14:56:45.000000000 +0100$
-@@ -1 +1 @@$
--llllllllum dolor sit a$
-\ No newline at end of file$
-+lorem ipum dolor sit a$
-\ No newline at end of file$
 
-Diff KO :(
+Diff OK :D
 = Test 4 ===================================================
 $> ./user_exe 04
 $> diff -U 3 user_output_test04 test04.output
