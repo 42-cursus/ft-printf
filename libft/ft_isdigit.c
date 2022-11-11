@@ -10,22 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ctype.h>
-#include <stdio.h>
+#include "libft.h"
 
 int	ft_isdigit(int c)
 {
 	if (c >= '0' && c <= '9')
 		return (1);
-	return (0);
-}
-
-int main(void)
-{
-	int nb = '1';
-
-	printf("Real: %d\n", isdigit(nb));
-	printf("Mine: %d", ft_isdigit(nb));
-
 	return (0);
 }
