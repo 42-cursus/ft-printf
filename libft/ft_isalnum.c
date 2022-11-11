@@ -23,11 +23,11 @@ int	ft_isalnum(int c)
 	return (0);
 }
 
-int main(void)
-{
-	char c = 'Z';
+//int main(void)
+//{
+//	char c = 'Z';
 
-	printf("Real:%d\n", isalnum(c));
-	printf("Mine:%d", ft_isalnum(c));
-	return (0);
-}
+//	printf("Real:%d\n", isalnum(c));
+//	printf("Mine:%d", ft_isalnum(c));
+//	return (0);
+//}
