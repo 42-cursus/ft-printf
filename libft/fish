@@ -1,1 +1,0 @@
-find . -type f  -name "ft*" ! -name "*.c" -exec git rm {} -f \;
