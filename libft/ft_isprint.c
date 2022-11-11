@@ -11,22 +11,10 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <ctype.h>
-#include <stdio.h>
 
 int	ft_isprint(int c)
 {
 	if (c >= 32 && c <= 126)
 		return (1);
-	return (0);
-}
-
-int main(void)
-{
-	int nb = 31;
-
-	printf("Real: %d\n", isprint(nb));
-	printf("Mine: %d", ft_isprint(nb));
-
 	return (0);
 }
