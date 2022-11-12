@@ -10,13 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "libft.h"
 #include <stdlib.h>
 
-void	ft_bzero(void *s, size_t n)
+void ft_bzero(void *s, size_t n)
 {
-	size_t	i;
+	size_t i;
 
 	i = 0;
 	while (i < n)
@@ -26,9 +25,9 @@ void	ft_bzero(void *s, size_t n)
 	}
 }
 
-void	*ft_calloc(size_t count, size_t size)
+void *ft_calloc(size_t count, size_t size)
 {
-	char	*dest;
+	char *dest;
 
 	if ((size_t)-1 / count >= size)
 		ft_bzero(dest, count);
@@ -38,4 +37,4 @@ void	*ft_calloc(size_t count, size_t size)
 	return (dest);
 }
 
-//change order
+// change order

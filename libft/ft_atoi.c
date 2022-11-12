@@ -34,5 +34,8 @@ int	ft_atoi(const char *str)
 		result = result * 10 + str[i] - 48;
 		i++;
 	}
+
 	return (result * sign);
 }
+
+// check for long long

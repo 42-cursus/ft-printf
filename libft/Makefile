@@ -23,7 +23,9 @@ SRC = ft_atoi.c \
 	ft_strncmp.c \
 	ft_tolower.c \
 	ft_strdup.c \
-	ft_calloc.c
+	ft_calloc.c \
+	ft_putchar_fd.c
+
 
 OBJ = $(SRC:.c=.o)
 
