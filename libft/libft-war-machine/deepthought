@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Sat Nov 12 10:03:56 CET 2022
+Sat Nov 12 10:10:28 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -46,19 +46,20 @@ gcc -o ft_tolower.o -c ft_tolower.c
 gcc -o ft_strdup.o -c ft_strdup.c
 gcc -o ft_calloc.o -c ft_calloc.c
 gcc -o ft_putchar_fd.o -c ft_putchar_fd.c
-ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_putchar_fd.o
+gcc -o ft_putstr_fd.o -c ft_putstr_fd.c
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_putchar_fd.o ft_putstr_fd.o
 
 $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  22008 Nov 12 10:03 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  23024 Nov 12 10:10 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part2_functions ==============================================================
 
-= ft_putchar_fd.c ==============================================================
-$> norminette ft_putchar_fd.c | grep -E '(Error|Warning)'
-$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_putchar_fd.c main.c libft.a -o user_exe
+= ft_putstr_fd.c ===============================================================
+$> norminette ft_putstr_fd.c | grep -E '(Error|Warning)'
+$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_putstr_fd.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
 $> ./user_exe 01
@@ -78,20 +79,5 @@ Diff OK :D
 = Test 4 ===================================================
 $> ./user_exe 04
 $> diff -U 3 user_output_test04 test04.output
-
-Diff OK :D
-= Test 5 ===================================================
-$> ./user_exe 05
-$> diff -U 3 user_output_test05 test05.output
-
-Diff OK :D
-= Test 6 ===================================================
-$> ./user_exe 06
-$> diff -U 3 user_output_test06 test06.output
-
-Diff OK :D
-= Test 7 ===================================================
-$> ./user_exe 07
-$> diff -U 3 user_output_test07 test07.output
 
 Diff OK :D
