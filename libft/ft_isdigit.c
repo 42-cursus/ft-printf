@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief check if digit
+ *
+ * @param c int to test
+ * @return int 1 or 0 if digit or not
+ */
 int	ft_isdigit(int c)
 {
 	if (c >= '0' && c <= '9')
