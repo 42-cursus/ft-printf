@@ -12,6 +12,13 @@
 
 #include "libft.h"
 
+/**
+ * @brief saves a copy of string s1
+ *
+ * @param s1 string to copy
+ * @return char* copied string into another string
+ * @remark can be used as an arg to the function free
+ */
 char	*ft_strdup(const char *s1)
 {
 	int		i;
