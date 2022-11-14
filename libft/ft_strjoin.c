@@ -13,18 +13,27 @@
 #include "libft.h"
 
 /*@brief
-@param dest
+@param dst
 @param src
 @param index
 @return Index of the final character ('\0')*/
-int	cpy(char *dest, char *src, int index)
+
+/**
+ * @brief copies a string into another starting from index
+ *
+ * @param dst destination string
+ * @param src source string to copy
+ * @param index index of dst to start the copy from
+ * @return int index after the copy (effectively the size of dst)
+ */
+int	cpy(char *dst, char *src, int index)
 {
 	int	i;
 
 	i = 0;
 	while (src[i])
 	{
-		dest[index] = ((char *)src)[i];
+		dst[index] = ((char *)src)[i];
 		i++;
 		index++;
 	}
@@ -34,15 +43,15 @@ int	cpy(char *dest, char *src, int index)
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	int		index;
-	char	*dest;
+	char	*dst;
 
-	dest = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!dest)
+	dst = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!dst)
 		return (NULL);
-	index = cpy(dest, (char *)s1, 0);
-	index = cpy(dest, (char *)s2, index);
-	dest[index] = '\0';
-	return (dest);
+	index = cpy(dst, (char *)s1, 0);
+	index = cpy(dst, (char *)s2, index);
+	dst[index] = '\0';
+	return (dst);
 }
 
 //int	main ()
