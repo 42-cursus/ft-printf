@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief converts a char to an int
+ *
+ * @param str string to convert
+ * @return int converted
+ */
 int	ft_atoi(const char *str)
 {
 	int	i;

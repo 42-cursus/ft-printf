@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Mon Nov 14 13:16:49 CET 2022
+Mon Nov 14 14:08:42 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -64,7 +64,7 @@ $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  27184 Nov 14 13:16 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  27184 Nov 14 14:08 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
@@ -110,9 +110,6 @@ Diff OK :D
 
 = ft_calloc.c ==================================================================
 $> norminette ft_calloc.c | grep -E '(Error|Warning)'
-..//ft_calloc.c: Error!
-Error: WRONG_SCOPE_COMMENT  (line:  19, col:   5):	Comment is invalid in this scope
-Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_calloc.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
@@ -196,7 +193,7 @@ Diff OK :D
 = Test 7 ===================================================
 $> ./user_exe 07
 $> diff -U 3 user_output_test07 test07.output
---- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test07	2022-11-14 13:16:55.000000000 +0100$
+--- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test07	2022-11-14 14:08:47.000000000 +0100$
 +++ /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/test07.output	2022-11-09 14:56:45.000000000 +0100$
 @@ -1 +1 @@$
 --1$
@@ -213,7 +210,7 @@ Diff OK :D
 = Test 9 ===================================================
 $> ./user_exe 09
 $> diff -U 3 user_output_test09 test09.output
---- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test09	2022-11-14 13:16:55.000000000 +0100$
+--- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test09	2022-11-14 14:08:47.000000000 +0100$
 +++ /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/test09.output	2022-11-09 14:56:45.000000000 +0100$
 @@ -1 +1 @@$
 -1$
@@ -1155,7 +1152,7 @@ $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_putnbr_fd.c main.c libf
 
 Undefined symbols for architecture x86_64:
   "_ft_putnbr_fd", referenced from:
-      _main in main-672db5.o
+      _main in main-e8e59f.o
 ld: symbol(s) not found for architecture x86_64
 clang: error: linker command failed with exit code 1 (use -v to see invocation)
 
