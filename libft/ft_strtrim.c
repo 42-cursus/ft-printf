@@ -13,6 +13,26 @@
 #include "libft.h"
 #include <stdio.h>
 
+char	*ft_strdup(const char *s1)
+{
+	int		i;
+	size_t	s_len;
+	char	*dest;
+
+	i = 0;
+	s_len = ft_strlen(s1);
+	dest = malloc(sizeof(char) * (s_len + 1));
+	if (!dest)
+		return (NULL);
+	while (s1[i])
+	{
+		dest[i] = s1[i];
+		i++;
+	}
+	dest[i] = '\0';
+	return (dest);
+}
+
 size_t	start_offset(char const *str, char const *trim)
 {
 	int	i;
@@ -83,7 +103,7 @@ char	*ft_strtrim(char const *s1, char const *set)
 	end_off = end_offset(s1, set);
 	dst_len = end_off - start_off;
 	if ((ft_strlen(s1) == start_off && end_off == 0))
-		return (NULL);
+		return (ft_strdup(""));
 	dst = malloc(sizeof(char) * dst_len + 1);
 	//printf("\n\nstart_offset = %zu\tend_offset = %zu", start_off, end_off);
 	//printf("\ni = %d\tdst_len = %d", i, dst_len);
@@ -99,14 +119,14 @@ char	*ft_strtrim(char const *s1, char const *set)
 	return (dst);
 }
 
-//int main(void)
-//{
-//	char *string = "cookies";
-//	char *trim = "ieskco";
-//	char *dst;
-//	//start_offset(string, trim);
-//	//end_offset(string, trim);
-//	dst = ft_strtrim(string, trim);
-//	printf("\nft_strtrim\n\treturn = %s", dst);
-//	return (0);
-//}
+int main(void)
+{
+	char *string = "cookies";
+	char *trim = "ieskco";
+	char *dst;
+	//start_offset(string, trim);
+	//end_offset(string, trim);
+	dst = ft_strtrim(string, trim);
+	printf("\nft_strtrim\n\treturn = %s", dst);
+	return (0);
+}
