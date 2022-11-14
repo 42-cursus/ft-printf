@@ -14,6 +14,12 @@
 #include <stdio.h>
 #include <ctype.h>
 
+/**
+ * @brief check if alphanumberic
+ *
+ * @param c int to test
+ * @return int 1 or 0 if alphanum or notß
+ */
 int	ft_isalnum(int c)
 {
 	if ((c >= 'A' && c <= 'Z')
