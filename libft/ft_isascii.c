@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief check if ascii
+ *
+ * @param c int to test
+ * @return int 1 or 0 if ascii or not
+ */
 int	ft_isascii(int c)
 {
 	if (c >= 0 && c <= 127)
