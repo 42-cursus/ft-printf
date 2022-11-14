@@ -24,6 +24,13 @@
 //	}
 //}
 
+/**
+ * @brief allocates memory and assign at 0
+ *
+ * @param count number of objects of byte size
+ * @param size byte size of each object
+ * @return void* pointer to the allocated memory
+ */
 void	*ft_calloc(size_t count, size_t size)
 {
 	char	*dest;
