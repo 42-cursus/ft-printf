@@ -37,6 +37,12 @@ int	ft_recursive_power(int nb, int power)
 	return (nb * ft_recursive_power(nb, power - 1));
 }
 
+/**
+ * @brief convert an int to a string
+ *
+ * @param n int to convert
+ * @return char* converted string
+ */
 char	*ft_itoa(int n)
 {
 	int		i;
