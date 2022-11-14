@@ -58,30 +58,30 @@ char	*ft_itoa(int n)
 		str[i++] = '-';
 		n *= -1;
 		len++;
-		printf("\tstr[i] = %c", str[i - 1]);
-		printf("\tn = %d", n);
+		//printf("\tstr[i] = %c", str[i - 1]);
+		//printf("\tn = %d", n);
 	}
 	while (i < len)
 	{
-		printf("\n\ni = %d \tlen = %d", i, len);
-		printf("\tn = %d", n);
-		printf("\tpower = %d", len);
+		//printf("\n\ni = %d \tlen = %d", i, len);
+		//printf("\tn = %d", n);
+		//printf("\tpower = %d", len);
 		nb_left = n / ft_recursive_power(10, --power);
 		n = n % ft_recursive_power(10, power);
 		str[i] = nb_left + 48;
-		printf("\nnb_left = %d", nb_left);
-		printf("\t\tn = %d", n);
-		printf("\tstr[%d] = %c", i, str[i]);
+		//printf("\nnb_left = %d", nb_left);
+		//printf("\t\tn = %d", n);
+		//printf("\tstr[%d] = %c", i, str[i]);
 		i++;
 	}
 	return (str);
 }
 
-int	main ()
-{
-	int	nbr = -420;
+//int	main ()
+//{
+//	int	nbr = -420;
 
-	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
-	printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
-	return (0);
-}
+//	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
+//	printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
+//	return (0);
+//}

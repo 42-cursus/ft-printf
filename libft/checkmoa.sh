@@ -15,8 +15,18 @@ fi
 grep -E "[^\/]\s+printf" "$libft_folder"/ft*.c
 
 # Init
-git clone https://github.com/Tripouille/libftTester.git
-git clone https://github.com/0x050f/libft-war-machine
+if [ ! -d "$libft_folder/libftTester" ]; then
+	echo "directory \"$libft_folder/libftTester\"does not exists"
+	git clone https://github.com/Tripouille/libftTester.git
+fi
+if [ ! -d "$libft_folder/libft-war-machine" ]; then
+	echo "directory \"$libft_folder/libft-war-machine\"does not exists"
+	git clone https://github.com/0x050f/libft-war-machine
+fi
+if [ ! -d "$libft_folder/libft-unit-test" ]; then
+	echo "directory \"$libft_folder/libft-unit-test\"does not exists"
+	git clone https://github.com/alelievr/libft-unit-test.git
+fi
 
 case "$1" in
 	ft_*)
@@ -30,8 +40,10 @@ esac
 new=$(echo "$to_test" | sed "s/^ft_\(.*\)\.c/\1/")
 
 # Launch testers
+# War machine
 ./libft-war-machine/grademe.sh "$to_test"
 
+# Tripouille tester
 cd libftTester/ || exit 2
 if [[ -n "$1" ]]; then
 	make "$new"
@@ -39,5 +51,10 @@ else
 	make a
 fi
 
+# Unit test
+cd ../libft-unit-test || exit 2
+make f
+
 # Cleanup
+cd ../
 make fclean
