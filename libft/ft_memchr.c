@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief locate byte in string
+ *
+ * @param s string to search
+ * @param c character to search
+ * @param n search within n bytes
+ * @return void*
+ */
 void	*ft_memchr(const void *s, int c, size_t n)
 {
 	int	i;
