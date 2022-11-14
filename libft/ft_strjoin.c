@@ -33,7 +33,7 @@ int	cpy(char *dest, char *src, int index)
 	while (src[i])
 	{
 		dest[index] = ((char *)src)[i];
-		printf("\noffset = %d\ti = %d\tdest = %s", index, i, dest);
+		//printf("\noffset = %d\ti = %d\tdest = %s", index, i, dest);
 		i++;
 		index++;
 	}
