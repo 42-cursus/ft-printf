@@ -12,9 +12,15 @@
 
 #include "libft.h"
 
+/**
+ * @brief tranform uppercase to lower (stays lower if already lower)
+ *
+ * @param c character to convert to lowercase
+ * @return int converted character to lowercase
+ */
 int	ft_tolower(int c)
 {
 	if (c >= 'A' && c <= 'Z')
-		return (c + 32);
-	return (c);
+		return (unsigned char)(c + 32);
+	return (unsigned char)(c);
 }

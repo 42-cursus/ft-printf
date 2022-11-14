@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief allocates a memory area and returns s1+s2
+ *
+ * @param s string to copy from
+ * @param start index (starting with 0) to copy from
+ * @param len character to copy into dst
+ * @return char* dst where len character starting from start is copied from src
+ */
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t	i;
@@ -30,14 +38,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (dest);
 }
 
-//#include <stdio.h>
-//int	main ()
-//{
-//	char const		*str = "Je suis Michel";
-//	unsigned int	start = 3;
-//	size_t			len = 4;
+#include <stdio.h>
+int	main ()
+{
+	char const		*str = "Je suis Michel";
+	unsigned int	start = 3;
+	size_t			len = 4;
 
-//	//printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
-//	printf("\nMine:\n\treturn \t= %s", ft_substr(str, start, len));
-//	return (0);
-//}
+	//printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
+	printf("\nMine:\n\treturn \t= %s", ft_substr(str, start, len));
+	return (0);
+}

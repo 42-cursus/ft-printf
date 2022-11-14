@@ -12,9 +12,15 @@
 
 #include "libft.h"
 
+/**
+ * @brief tranform uppercase to upper (stays upper if already upper)
+ *
+ * @param c character to convert to uppercase
+ * @return int converted character to uppercase
+ */
 int	ft_toupper(int c)
 {
 	if (c >= 'a' && c <= 'z')
-		return (c - 32);
-	return (c);
+		return (unsigned char)(c - 32);
+	return (unsigned char)(c);
 }

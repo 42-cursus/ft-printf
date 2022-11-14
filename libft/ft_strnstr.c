@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief locates a substring needle in a string haystack
+ *
+ * @param haystack complete string to look into
+ * @param needle string to look for in haystack
+ * @param len max len to look for in haystack
+ * @return char* pointer of haysize starting from the needle (included)
+ */
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
 	size_t	i;

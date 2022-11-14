@@ -12,6 +12,13 @@
 
 #include "libft.h"
 
+/**
+ * @brief locates a character in string s
+ *
+ * @param s string to look into
+ * @param c character to find (starting for the end)
+ * @return char* pointer of string s starting from c (regular order)
+ */
 char	*ft_strrchr(const char *s, int c)
 {
 	int	s_len;

@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief copies a string src into string dst and NULL terminates if dstsize != 0
+ *
+ * @param dst destination string to copy to
+ * @param src source string to copy
+ * @param dstsize copies up to dstsize - 1 from src t dst
+ * @return size_t length of src
+ */
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;

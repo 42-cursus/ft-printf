@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief gets the length of a string s
+ *
+ * @param s string to get the length of
+ * @return size_t length of string
+ */
 size_t	ft_strlen(const char *s)
 {
 	int	i;
