@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief copy memory area
+ *
+ * @param dst destination memory area
+ * @param src source memory area
+ * @param n bytes to copy
+ * @return void*
+ */
 void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
 	size_t	i;
