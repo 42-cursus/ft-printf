@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief copy a string
+ *
+ * @param dst destination string
+ * @param src source string
+ * @param len bytes to copy from src to dst
+ * @return void* value of dst
+ */
 void	*ft_memmove(void *dst, const void *src, size_t len)
 {
 	const char	*tmp;
