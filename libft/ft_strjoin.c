@@ -40,6 +40,13 @@ int	cpy(char *dst, char *src, int index)
 	return (index);
 }
 
+/**
+ * @brief allocates and return a new string being s1 + s2
+ *
+ * @param s1 first string
+ * @param s2 second string to add to s1
+ * @return char* concatenated string of s1+s2 NULL if allocation fails
+ */
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	int		index;
