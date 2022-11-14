@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief Write zeroes '\0' to a byte string
+ * @param s string to allocate to
+ * @param n size in bytes to allocate
+ * @return nothing
+ */
 void	ft_bzero(void *s, size_t n)
 {
 	size_t	i;

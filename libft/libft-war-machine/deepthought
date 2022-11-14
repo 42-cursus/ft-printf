@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p5.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Mon Nov 14 11:22:58 CET 2022
+Mon Nov 14 13:16:49 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -46,19 +46,25 @@ gcc -o ft_tolower.o -c ft_tolower.c
 gcc -o ft_strdup.o -c ft_strdup.c
 gcc -o ft_calloc.o -c ft_calloc.c
 gcc -o ft_substr.o -c ft_substr.c
+gcc -o ft_strjoin.o -c ft_strjoin.c
+gcc -o ft_strtrim.o -c ft_strtrim.c
+ft_strtrim.c:24:1: warning: control reaches end of non-void function [-Wreturn-type]
+}
+^
+1 warning generated.
 gcc -o ft_itoa.o -c ft_itoa.c
 gcc -o ft_putchar_fd.o -c ft_putchar_fd.c
 gcc -o ft_putstr_fd.o -c ft_putstr_fd.c
 gcc -o ft_putendl_fd.o -c ft_putendl_fd.c
 gcc -o ft_putnbr_fd.o -c ft_putnbr_fd.c
-ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_substr.o ft_itoa.o ft_putchar_fd.o ft_putstr_fd.o ft_putendl_fd.o ft_putnbr_fd.o
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_substr.o ft_strjoin.o ft_strtrim.o ft_itoa.o ft_putchar_fd.o ft_putstr_fd.o ft_putendl_fd.o ft_putnbr_fd.o
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: libft.a(ft_putnbr_fd.o) has no symbols
 
 $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  25200 Nov 14 11:23 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  27184 Nov 14 13:16 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part1_functions ==============================================================
 
@@ -105,19 +111,15 @@ Diff OK :D
 = ft_calloc.c ==================================================================
 $> norminette ft_calloc.c | grep -E '(Error|Warning)'
 ..//ft_calloc.c: Error!
-Error: SPACE_BEFORE_FUNC    (line:  15, col:   5):	space before function name
-Error: SPACE_REPLACE_TAB    (line:  17, col:   9):	Found space when expecting tab
+Error: WRONG_SCOPE_COMMENT  (line:  19, col:   5):	Comment is invalid in this scope
 Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_calloc.c main.c libft.a -o user_exe
 
-/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_calloc.c:20:12: error: variable 'dest' is uninitialized when used here [-Werror,-Wuninitialized]
-                ft_bzero(dest, count);
-                         ^~~~
-/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_calloc.c:17:12: note: initialize the variable 'dest' to silence this warning
-        char *dest;
-                  ^
-                   = NULL
-1 error generated.
+= Test 1 ===================================================
+$> ./user_exe 01
+$> diff -U 3 user_output_test01 test01.output
+
+Diff OK :D
 
 = ft_memcpy.c ==================================================================
 $> norminette ft_memcpy.c | grep -E '(Error|Warning)'
@@ -141,9 +143,6 @@ Diff OK :D
 
 = ft_memmove.c =================================================================
 $> norminette ft_memmove.c | grep -E '(Error|Warning)'
-..//ft_memmove.c: Error!
-Error: SPACE_AFTER_KW       (line:  24, col:  11):	Missing space after keyword
-Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_memmove.c main.c libft.a -o user_exe
 
 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_memmove.c:22:11: error: comparison of integers of different signs: 'int' and 'size_t' (aka 'unsigned long') [-Werror,-Wsign-compare]
@@ -197,7 +196,7 @@ Diff OK :D
 = Test 7 ===================================================
 $> ./user_exe 07
 $> diff -U 3 user_output_test07 test07.output
---- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test07	2022-11-14 11:23:03.000000000 +0100$
+--- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test07	2022-11-14 13:16:55.000000000 +0100$
 +++ /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/test07.output	2022-11-09 14:56:45.000000000 +0100$
 @@ -1 +1 @@$
 --1$
@@ -214,7 +213,7 @@ Diff OK :D
 = Test 9 ===================================================
 $> ./user_exe 09
 $> diff -U 3 user_output_test09 test09.output
---- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test09	2022-11-14 11:23:04.000000000 +0100$
+--- /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/user_output_test09	2022-11-14 13:16:55.000000000 +0100$
 +++ /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_memcmp/test09.output	2022-11-09 14:56:45.000000000 +0100$
 @@ -1 +1 @@$
 -1$
@@ -271,23 +270,11 @@ Diff OK :D
 
 = ft_strlcat.c =================================================================
 $> norminette ft_strlcat.c | grep -E '(Error|Warning)'
-..//ft_strlcat.c: Error!
-Error: WRONG_SCOPE_COMMENT  (line:  42, col:   9):	Comment is invalid in this scope
-Error: EMPTY_LINE_FUNCTION  (line:  45, col:   1):	Empty line in function
-Error: CONSECUTIVE_NEWLINES (line:  49, col:   1):	Consecutive newlines
-Error: LINE_TOO_LONG        (line:  57, col:   1):	line too long
-Error: LINE_TOO_LONG        (line:  57, col:  88):	line too long
-Error: LINE_TOO_LONG        (line:  58, col:   1):	line too long
-Error: LINE_TOO_LONG        (line:  58, col:  90):	line too long
-Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strlcat.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
 $> ./user_exe 01
-$> diff -U 3 user_output_test01 test01.output
-Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/user_output_test01 and /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/test01.output differ$
-
-Diff KO :(
+Command './user_exe 01' got killed by an Abort
 = Test 2 ===================================================
 $> ./user_exe 02
 $> diff -U 3 user_output_test02 test02.output
@@ -296,21 +283,13 @@ Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/
 Diff KO :(
 = Test 3 ===================================================
 $> ./user_exe 03
-$> diff -U 3 user_output_test03 test03.output
-Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/user_output_test03 and /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/test03.output differ$
-
-Diff KO :(
+Command './user_exe 03' got killed by an Abort
 = Test 4 ===================================================
 $> ./user_exe 04
-$> diff -U 3 user_output_test04 test04.output
-Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/user_output_test04 and /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/test04.output differ$
-
-Diff KO :(
+Command './user_exe 04' got killed by an Abort
 = Test 5 ===================================================
 $> ./user_exe 05
-$> diff -U 3 user_output_test05 test05.output
-
-Diff OK :D
+Command './user_exe 05' got killed by an Abort
 = Test 6 ===================================================
 $> ./user_exe 06
 $> diff -U 3 user_output_test06 test06.output
@@ -322,14 +301,12 @@ Command './user_exe 07' got killed by an Abort
 = Test 8 ===================================================
 $> ./user_exe 08
 $> diff -U 3 user_output_test08 test08.output
-
-Diff OK :D
-= Test 9 ===================================================
-$> ./user_exe 09
-$> diff -U 3 user_output_test09 test09.output
-Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/user_output_test09 and /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/test09.output differ$
+Binary files /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/user_output_test08 and /Users/croy/42/tronc/libft/libft-war-machine/tests/Part1_functions/ft_strlcat/test08.output differ$
 
 Diff KO :(
+= Test 9 ===================================================
+$> ./user_exe 09
+Command './user_exe 09' got killed by an Abort
 
 = ft_strlcpy.c =================================================================
 $> norminette ft_strlcpy.c | grep -E '(Error|Warning)'
@@ -558,9 +535,6 @@ Diff OK :D
 
 = ft_atoi.c ====================================================================
 $> norminette ft_atoi.c | grep -E '(Error|Warning)'
-..//ft_atoi.c: Error!
-Error: EMPTY_LINE_FUNCTION  (line:  37, col:   1):	Empty line in function
-Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_atoi.c main.c libft.a -o user_exe
 
 = Test 1 ===================================================
@@ -1009,9 +983,21 @@ Diff OK :D
 
 = ft_strtrim.c =================================================================
 $> norminette ft_strtrim.c | grep -E '(Error|Warning)'
+..//ft_strtrim.c: Error!
+Error: EMPTY_LINE_FUNCTION  (line:  23, col:   1):	Empty line in function
+Norme check failed
 $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strtrim.c main.c libft.a -o user_exe
 
-clang: error: no such file or directory: '/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_strtrim.c'
+/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_strtrim.c:21:30: error: unused parameter 's1' [-Werror,-Wunused-parameter]
+char    *ft_strtrim(char const *s1, char const *set)
+                                ^
+/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_strtrim.c:21:46: error: unused parameter 'set' [-Werror,-Wunused-parameter]
+char    *ft_strtrim(char const *s1, char const *set)
+                                                ^
+/Users/croy/42/tronc/libft/libft-war-machine/dirlibft//ft_strtrim.c:24:1: error: control reaches end of non-void function [-Werror,-Wreturn-type]
+}
+^
+3 errors generated.
 
 = ft_split.c ===================================================================
 $> norminette ft_split.c | grep -E '(Error|Warning)'
@@ -1169,7 +1155,7 @@ $> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_putnbr_fd.c main.c libf
 
 Undefined symbols for architecture x86_64:
   "_ft_putnbr_fd", referenced from:
-      _main in main-cbfc96.o
+      _main in main-672db5.o
 ld: symbol(s) not found for architecture x86_64
 clang: error: linker command failed with exit code 1 (use -v to see invocation)
 

@@ -184,6 +184,21 @@ int	main ()
 
 int	main ()
 {
+	char	src[] = "0123465789";
+	char	dst_og[] = "qwerty";
+	char	dst_cp[] = "qwerty";
+	int		dstsize = 0;
+
+	printf("\nReal:\n\tdst \t= %s\n\treturn \t= %lu\n", dst_og, strlcat(dst_og, src, dstsize));
+	printf("\nMine:\n\tdst \t= %s\n\treturn \t= %lu", dst_cp, ft_strlcat(dst_cp, src, dstsize));
+	return (0);
+}
+
+
+
+
+int	main ()
+{
 	int	ltr = 'a';
 
 	printf("\nReal:\n\treturn \t= %d\n", toupper(ltr));

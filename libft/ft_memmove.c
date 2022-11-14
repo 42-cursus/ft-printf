@@ -21,7 +21,7 @@ void	*ft_memmove(void *dst, const void *src, size_t len)
 	tmp = src;
 	while (i < len)
 	{
-		((char*)dst)[i] = tmp[i];
+		((char *)dst)[i] = tmp[i];
 		i++;
 	}
 	return (dst);
