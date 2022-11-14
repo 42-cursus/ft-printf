@@ -18,7 +18,7 @@
  * @param dst destination memory area
  * @param src source memory area
  * @param n bytes to copy
- * @return void*
+ * @return void* value of dst
  */
 void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
