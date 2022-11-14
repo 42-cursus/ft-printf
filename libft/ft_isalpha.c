@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief check if alpha
+ *
+ * @param c int to test
+ * @return int 1 or 0 if alpha or not
+ */
 int	ft_isalpha(int c)
 {
 	if ((c >= 'A' && c <= 'Z')
