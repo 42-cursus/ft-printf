@@ -12,6 +12,15 @@
 
 #include "libft.h"
 
+/**
+ * @brief compare s1 with s2
+ *
+ * @param s1 1st string to compare
+ * @param s2 2nd string to compare
+ * @param n both strings are assumed to be n bytes long
+ * @return int difference s1-s2
+ * @remark zero length strings are always identical
+ */
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
 	size_t			i;
@@ -29,3 +38,5 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 	}
 	return (ptr1[i] - ptr2[i]);
 }
+
+ft_memcm
