@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief
+ *
+ * @param s
+ * @param fd
+ */
 void	ft_putstr_fd(char *s, int fd)
 {
 	int	i;

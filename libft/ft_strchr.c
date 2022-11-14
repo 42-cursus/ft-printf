@@ -12,6 +12,13 @@
 
 #include "libft.h"
 
+/**
+ * @brief locate character in string s
+ *
+ * @param s string to look in
+ * @param c first occurence to find
+ * @return char* pointer to located character or NULL is not found
+ */
 char	*ft_strchr(const char *s, int c)
 {
 	int	i;
