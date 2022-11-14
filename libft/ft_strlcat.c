@@ -21,6 +21,15 @@
 	src + dest
 		dstsize - 1
 		appends at most dstsize - strlen(dst) - 1 characters*/
+
+/**
+ * @brief string concatenation of dst = dst+src. will NULL terminate unless dstsize=0 or dst > dstsize
+ *
+ * @param dst destination string
+ * @param src string to add to dst
+ * @param dstsize appends at most dstsize - strlen(dst) - 1
+ * @return size_t total length of dst + src
+ */
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;
