@@ -38,14 +38,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (dest);
 }
 
-#include <stdio.h>
-int	main ()
-{
-	char const		*str = "Je suis Michel";
-	unsigned int	start = 3;
-	size_t			len = 4;
+//#include <stdio.h>
+//int	main ()
+//{
+//	char const		*str = "Je suis Michel";
+//	unsigned int	start = 3;
+//	size_t			len = 4;
 
-	//printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
-	printf("\nMine:\n\treturn \t= %s", ft_substr(str, start, len));
-	return (0);
-}
+//	//printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
+//	printf("\nMine:\n\treturn \t= %s", ft_substr(str, start, len));
+//	return (0);
+//}

@@ -37,7 +37,8 @@ case "$1" in
 	;;
 esac
 
-new=$(echo "$to_test" | sed "s/^ft_\(.*\)\.c/\1/")
+#new=$(echo "$to_test" | sed "s/^ft_\(.*\)\\(\.c\)/\1/")
+new=$(echo "$to_test" | sed "s/^ft_\(.*\)/\1/")
 
 # Launch testers
 # War machine
@@ -46,14 +47,21 @@ new=$(echo "$to_test" | sed "s/^ft_\(.*\)\.c/\1/")
 # Tripouille tester
 cd libftTester/ || exit 2
 if [[ -n "$1" ]]; then
-	make "$new"
+	echo "$to_test"
+	make "$new" | grep "$to_test"
+	#make "$new"
 else
 	make a
 fi
 
 # Unit test
 cd ../libft-unit-test || exit 2
-make f
+if [[ -n "$1" ]]; then
+	make f | grep -i $to_test
+else
+	make f
+fi
+
 
 # Cleanup
 cd ../

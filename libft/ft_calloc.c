@@ -12,18 +12,6 @@
 
 #include "libft.h"
 
-//void	ft_bzero(void *s, size_t n)
-//{
-//	size_t	i;
-
-//	i = 0;
-//	while (i < n)
-//	{
-//		((unsigned char *)s)[i] = '\0';
-//		i++;
-//	}
-//}
-
 /**
  * @brief allocates memory and assign at 0
  *
@@ -43,31 +31,3 @@ void	*ft_calloc(size_t count, size_t size)
 	ft_bzero(dest, count * size);
 	return (dest);
 }
-
-//#include <string.h>
-//int main(void)
-//{
-//	int size = 8539;
-
-//	void *d1 = ft_calloc(size, sizeof(int));
-//	void *d2 = calloc(size, sizeof(int));
-//	if (memcmp(d1, d2, size * sizeof(int)))
-//		exit(1);
-//	free(d1);
-//	free(d2);
-//	exit(0);
-//}
-
-//#include <string.h>
-//int main()
-//{
-//	int size = 8539;
-
-//	void * d1 = ft_calloc(size, sizeof(int));
-//	void * d2 = calloc(size, sizeof(int));
-//	if (memcmp(d1, d2, size * sizeof(int)))
-//			exit(1);
-//	free(d1);
-//	free(d2);
-//	exit(0);
-//}

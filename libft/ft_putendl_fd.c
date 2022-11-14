@@ -10,10 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+//#include "libft.h"
 
-void	ft_putendl_fd(char *s, int fd)
-{
-	ft_putstr_fd(s, fd);
-	write(fd, "\n", 1);
-}
+///**
+// * @brief
+// *
+// * @param s
+// * @param fd
+// */
+//void	ft_putendl_fd(char *s, int fd)
+//{
+//	ft_putstr_fd(s, fd);
+//	write(fd, "\n", 1);
+//}

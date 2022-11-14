@@ -44,5 +44,3 @@ void	*ft_memchr(const void *s, int c, size_t n)
 //	printf("\nMine:\n\treturn\t= %s", ft_memchr(string, chr, n));
 //	return (0);
 //}
-
-ft_memchr

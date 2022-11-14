@@ -20,11 +20,10 @@
  */
 void ft_putnbr_fd(int n, int fd)
 {
-	while (/* condition */)
-	{
-		/* code */
-	}
 
 
 	//ft_putstr_fd((char *)n, fd);
 }
+
+
+// need to convert n to unsigned int or a long
