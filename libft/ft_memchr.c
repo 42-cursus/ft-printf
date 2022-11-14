@@ -36,13 +36,13 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	return (NULL);
 }
 
-int	main ()
-{
-	char	chr = 'i';
-	char	string[] = "qwer\0tyuiop";
-	size_t	n = 10;
+//int	main ()
+//{
+//	char	chr = 'i';
+//	char	string[] = "qwer\0tyuiop";
+//	size_t	n = 10;
 
-	printf("\nReal:\n\treturn\t= %s\n", memchr(string, chr, n));
-	printf("\nMine:\n\treturn\t= %s", ft_memchr(string, chr, n));
-	return (0);
-}
+//	printf("\nReal:\n\treturn\t= %s\n", memchr(string, chr, n));
+//	printf("\nMine:\n\treturn\t= %s", ft_memchr(string, chr, n));
+//	return (0);
+//}
