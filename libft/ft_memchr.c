@@ -22,23 +22,29 @@
  */
 void	*ft_memchr(const void *s, int c, size_t n)
 {
-	size_t	i;
+	size_t			i;
+	unsigned char	usc;
 
 	i = 0;
-	while (ft_isascii(((char *)s)[i]) && i < n)
+	usc = c;
+	while (ft_isascii(((unsigned char *)s)[i]) && i < n)
 	{
-		if (((char *)s)[i] == (unsigned char)c)
+		if (((char *)s)[i] == usc)
 			return (&((char *)s)[i]);
 		i++;
 	}
+	if (!usc)
+		return (&((char *)s)[i]);
 	return (NULL);
 }
 
+//#include <stdio.h>
+//#include <string.h>
 //int	main ()
 //{
-//	char	chr = 'i';
-//	char	string[] = "qwer\0tyuiop";
-//	size_t	n = 10;
+//	char	string[] = {-49, 49, 1, -1, 0, -2, 2};
+//	char	chr = -1;
+//	size_t	n = 7;
 
 //	printf("\nReal:\n\treturn\t= %s\n", memchr(string, chr, n));
 //	printf("\nMine:\n\treturn\t= %s", ft_memchr(string, chr, n));
