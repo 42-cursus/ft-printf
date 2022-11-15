@@ -22,7 +22,7 @@
  */
 void	*ft_memchr(const void *s, int c, size_t n)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (ft_isascii(((char *)s)[i]) && i < n)

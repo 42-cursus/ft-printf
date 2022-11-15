@@ -23,7 +23,7 @@
 void	*ft_memmove(void *dst, const void *src, size_t len)
 {
 	const char	*tmp;
-	int			i;
+	size_t		i;
 
 	i = 0;
 	tmp = src;

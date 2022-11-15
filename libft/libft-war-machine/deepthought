@@ -3,7 +3,7 @@ $> hostname; uname -msr
 z1r2p2.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Tue Nov 15 10:10:48 CET 2022
+Tue Nov 15 12:24:53 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -48,12 +48,13 @@ gcc -o ft_calloc.o -c ft_calloc.c
 gcc -o ft_substr.o -c ft_substr.c
 gcc -o ft_strjoin.o -c ft_strjoin.c
 gcc -o ft_strtrim.o -c ft_strtrim.c
+gcc -o ft_split.o -c ft_split.c
 gcc -o ft_itoa.o -c ft_itoa.c
 gcc -o ft_putchar_fd.o -c ft_putchar_fd.c
 gcc -o ft_putstr_fd.o -c ft_putstr_fd.c
 gcc -o ft_putendl_fd.o -c ft_putendl_fd.c
 gcc -o ft_putnbr_fd.o -c ft_putnbr_fd.c
-ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_substr.o ft_strjoin.o ft_strtrim.o ft_itoa.o ft_putchar_fd.o ft_putstr_fd.o ft_putendl_fd.o ft_putnbr_fd.o
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_substr.o ft_strjoin.o ft_strtrim.o ft_split.o ft_itoa.o ft_putchar_fd.o ft_putstr_fd.o ft_putendl_fd.o ft_putnbr_fd.o
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: libft.a(ft_putstr_fd.o) has no symbols
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: libft.a(ft_putendl_fd.o) has no symbols
 
@@ -61,7 +62,7 @@ $> make bonus
 make: *** No rule to make target `bonus'.  Stop.
 
 $> ls -la libft.a
--rw-r--r--  1 croy  4222  27512 Nov 15 10:10 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+-rw-r--r--  1 croy  4222  28760 Nov 15 12:24 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
 
 = Part2_functions ==============================================================
 

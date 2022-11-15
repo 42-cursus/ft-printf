@@ -119,14 +119,14 @@ char	*ft_strtrim(char const *s1, char const *set)
 	return (dst);
 }
 
-int main(void)
-{
-	char *string = "abcdba";
-	char *trim = "acb";
-	char *dst;
-	//start_offset(string, trim);
-	//end_offset(string, trim);
-	dst = ft_strtrim(string, trim);
-	printf("\nft_strtrim\n\treturn = %s", dst);
-	return (0);
-}
+//int main(void)
+//{
+//	char *string = "abcdba";
+//	char *trim = "acb";
+//	char *dst;
+//	//start_offset(string, trim);
+//	//end_offset(string, trim);
+//	dst = ft_strtrim(string, trim);
+//	printf("\nft_strtrim\n\treturn = %s", dst);
+//	return (0);
+//}
