@@ -1,8 +1,8 @@
 #!/bin/bash
 # Test all testers
 
-libft_folder="$HOME/42/tronc/libft"
-#tester
+#libft_folder="$HOME/42/tronc/libft"
+libft_folder="."
 
 # Check if folder exists
 if [ -d "$libft_folder" ]; then
