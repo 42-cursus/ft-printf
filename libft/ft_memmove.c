@@ -22,15 +22,17 @@
  */
 void	*ft_memmove(void *dst, const void *src, size_t len)
 {
-	const char	*tmp;
 	size_t		i;
 
-	i = 0;
-	tmp = src;
-	while (i < len)
+	i = -1;
+	if (!dst && !src)
+		return (dst);
+	if (src < dst)
 	{
-		((char *)dst)[i] = tmp[i];
-		i++;
+		while (++i < len)
+			((char *)dst)[len - i - 1] = ((char *)src)[len - i - 1];
 	}
+	else
+		ft_memcpy(dst, src, len);
 	return (dst);
 }

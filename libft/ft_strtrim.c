@@ -13,14 +13,14 @@
 #include "libft.h"
 #include <stdio.h>
 
-int	is_in(char const *str, char check)
+int	is_in(char s1, char const *s2)
 {
 	int	i;
 
 	i = 0;
-	while (str[i])
+	while (s2[i])
 	{
-		if (check == str[i])
+		if (s1 == s2[i])
 			return (1);
 		i++;
 	}
@@ -94,9 +94,11 @@ char	*ft_strtrim(char const *s1, char const *set)
 	size_t	end_off;
 
 	i = 0;
+	if (!s1)
+		return (NULL);
 	start_off = start_offset(s1, set);
 	if (start_off == ft_strlen(s1))
-		return ("");
+		return (ft_strdup(""));
 	end_off = end_offset(s1, set);
 	dst_len = end_off - start_off;
 	dst = malloc(sizeof(char) * dst_len + 1);
@@ -116,8 +118,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 //int main(void)
 //{
-//	char *string = "abcdba";
-//	char *trim = "acb";
+//	char *string = NULL;
+//	char *trim = " ";
 //	char *dst;
 //	//start_offset(string, trim);
 //	//end_offset(string, trim);

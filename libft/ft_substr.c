@@ -26,6 +26,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	char	*dest;
 
 	i = 0;
+	if (!s)
+		return (NULL);
+	if (len > ft_strlen(s))
+		len = ft_strlen(s);
 	dest = malloc(sizeof(char) * len + 1);
 	if (!dest)
 		return (NULL);
@@ -45,7 +49,9 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 //	unsigned int	start = 3;
 //	size_t			len = 4;
 
-//	//printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
+//	char *result = ft_substr(NULL, 0, 12);
+//	printf("\nReal:\n\treturn \t= %s\n", substr(str, start, len));
 //	printf("\nMine:\n\treturn \t= %s", ft_substr(str, start, len));
+//	printf("\n\tunit \t= %s", result);
 //	return (0);
 //}
