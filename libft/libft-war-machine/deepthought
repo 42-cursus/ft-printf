@@ -1,9 +1,9 @@
 = Host-specific information ====================================================
 $> hostname; uname -msr
-z2r7p4.42lyon.fr
+z1r2p2.42lyon.fr
 Darwin 18.7.0 x86_64
 $> date
-Mon Nov 14 19:05:25 CET 2022
+Tue Nov 15 10:10:48 CET 2022
 $> gcc --version
 Apple clang version 11.0.0 (clang-1100.0.33.17)
 Target: x86_64-apple-darwin18.7.0
@@ -26,4 +26,88 @@ gcc -o ft_atoi.o -c ft_atoi.c
 gcc -o ft_isalpha.o -c ft_isalpha.c
 gcc -o ft_isprint.o -c ft_isprint.c
 gcc -o ft_memcpy.o -c ft_memcpy.c
-make: *** [ft_memcpy.o] Interrupt: 2
+gcc -o ft_strlcpy.o -c ft_strlcpy.c
+gcc -o ft_strnstr.o -c ft_strnstr.c
+gcc -o ft_toupper.o -c ft_toupper.c
+gcc -o ft_bzero.o -c ft_bzero.c
+gcc -o ft_isascii.o -c ft_isascii.c
+gcc -o ft_memchr.o -c ft_memchr.c
+gcc -o ft_memmove.o -c ft_memmove.c
+gcc -o ft_strchr.o -c ft_strchr.c
+gcc -o ft_strlen.o -c ft_strlen.c
+gcc -o ft_strrchr.o -c ft_strrchr.c
+gcc -o ft_isalnum.o -c ft_isalnum.c
+gcc -o ft_isdigit.o -c ft_isdigit.c
+gcc -o ft_memcmp.o -c ft_memcmp.c
+gcc -o ft_memset.o -c ft_memset.c
+gcc -o ft_strlcat.o -c ft_strlcat.c
+gcc -o ft_strncmp.o -c ft_strncmp.c
+gcc -o ft_tolower.o -c ft_tolower.c
+gcc -o ft_strdup.o -c ft_strdup.c
+gcc -o ft_calloc.o -c ft_calloc.c
+gcc -o ft_substr.o -c ft_substr.c
+gcc -o ft_strjoin.o -c ft_strjoin.c
+gcc -o ft_strtrim.o -c ft_strtrim.c
+gcc -o ft_itoa.o -c ft_itoa.c
+gcc -o ft_putchar_fd.o -c ft_putchar_fd.c
+gcc -o ft_putstr_fd.o -c ft_putstr_fd.c
+gcc -o ft_putendl_fd.o -c ft_putendl_fd.c
+gcc -o ft_putnbr_fd.o -c ft_putnbr_fd.c
+ar rc libft.a ft_atoi.o ft_isalpha.o ft_isprint.o ft_memcpy.o ft_strlcpy.o ft_strnstr.o ft_toupper.o ft_bzero.o ft_isascii.o ft_memchr.o ft_memmove.o ft_strchr.o ft_strlen.o ft_strrchr.o ft_isalnum.o ft_isdigit.o ft_memcmp.o ft_memset.o ft_strlcat.o ft_strncmp.o ft_tolower.o ft_strdup.o ft_calloc.o ft_substr.o ft_strjoin.o ft_strtrim.o ft_itoa.o ft_putchar_fd.o ft_putstr_fd.o ft_putendl_fd.o ft_putnbr_fd.o
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: libft.a(ft_putstr_fd.o) has no symbols
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: libft.a(ft_putendl_fd.o) has no symbols
+
+$> make bonus
+make: *** No rule to make target `bonus'.  Stop.
+
+$> ls -la libft.a
+-rw-r--r--  1 croy  4222  27512 Nov 15 10:10 /Users/croy/42/tronc/libft/libft-war-machine/dirlibft/libft.a
+
+= Part2_functions ==============================================================
+
+= ft_strtrim.c =================================================================
+$> norminette ft_strtrim.c | grep -E '(Error|Warning)'
+..//ft_strtrim.c: Error!
+Error: WRONG_SCOPE_COMMENT  (line:  47, col:  13):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  48, col:  13):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  55, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  66, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  71, col:  13):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  72, col:  13):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  72, col:  88):	line too long
+Error: WRONG_SCOPE_COMMENT  (line:  78, col:  13):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  78, col:  87):	line too long
+Error: WRONG_SCOPE_COMMENT  (line:  79, col:  13):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line:  83, col:   5):	Comment is invalid in this scope
+Error: LINE_TOO_LONG        (line:  87, col:   1):	line too long
+Error: WRONG_SCOPE_COMMENT  (line: 108, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line: 109, col:   5):	Comment is invalid in this scope
+Error: WRONG_SCOPE_COMMENT  (line: 115, col:   9):	Comment is invalid in this scope
+Norme check failed
+$> clang -Wextra -Wall -Werror -g3 -fsanitize=address ft_strtrim.c main.c libft.a -o user_exe
+
+= Test 1 ===================================================
+$> ./user_exe 01
+$> diff -U 3 user_output_test01 test01.output
+
+Diff OK :D
+= Test 2 ===================================================
+$> ./user_exe 02
+$> diff -U 3 user_output_test02 test02.output
+
+Diff OK :D
+= Test 3 ===================================================
+$> ./user_exe 03
+$> diff -U 3 user_output_test03 test03.output
+
+Diff OK :D
+= Test 4 ===================================================
+$> ./user_exe 04
+$> diff -U 3 user_output_test04 test04.output
+
+Diff OK :D
+= Test 5 ===================================================
+$> ./user_exe 05
+$> diff -U 3 user_output_test05 test05.output
+
+Diff OK :D
