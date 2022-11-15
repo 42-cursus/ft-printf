@@ -13,25 +13,19 @@
 #include "libft.h"
 #include <stdio.h>
 
-//char	*ft_strdup(const char *s1)
-//{
-//	int		i;
-//	size_t	s_len;
-//	char	*dest;
+int	is_in(char const *str, char check)
+{
+	int	i;
 
-//	i = 0;
-//	s_len = ft_strlen(s1);
-//	dest = malloc(sizeof(char) * (s_len + 1));
-//	if (!dest)
-//		return (NULL);
-//	while (s1[i])
-//	{
-//		dest[i] = s1[i];
-//		i++;
-//	}
-//	dest[i] = '\0';
-//	return (dest);
-//}
+	i = 0;
+	while (str[i])
+	{
+		if (check == str[i])
+			return (1);
+		i++;
+	}
+	return (0);
+}
 
 size_t	start_offset(char const *str, char const *trim)
 {
@@ -85,7 +79,8 @@ size_t	end_offset(char const *str, char const *trim)
 }
 
 /**
- * @brief allocates a memory area and returns a copy of s1 without the set characters from the start and end of the string
+ * @brief allocates a memory area and returns a copy of s1 without
+ *  set characters from the start and end of the string
  * @param s1 string to trim
  * @param set characters to trim the s1
  * @return char* the trimmed string or NULL if allocation fails
