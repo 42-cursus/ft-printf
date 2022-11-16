@@ -22,19 +22,15 @@
  */
 void	*ft_memchr(const void *s, int c, size_t n)
 {
-	size_t			i;
-	unsigned char	usc;
+	size_t	i;
 
 	i = 0;
-	usc = c;
-	while (ft_isascii(((unsigned char *)s)[i]) && i < n)
+	while (i < n)
 	{
-		if (((char *)s)[i] == usc)
+		if (((unsigned char *)s)[i] == (unsigned char)c)
 			return (&((char *)s)[i]);
 		i++;
 	}
-	if (!usc)
-		return (&((char *)s)[i]);
 	return (NULL);
 }
 
