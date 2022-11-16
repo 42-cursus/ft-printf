@@ -13,10 +13,10 @@
 #include "libft.h"
 
 /**
- * @brief
+ * @brief writes 'c' to 'fd'
  *
- * @param c
- * @param fd
+ * @param c char to write
+ * @param fd file descriptor in which to write
  */
 void	ft_putchar_fd(char c, int fd)
 {
