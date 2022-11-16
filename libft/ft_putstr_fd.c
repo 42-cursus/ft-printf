@@ -12,20 +12,20 @@
 
 #include "libft.h"
 
-///**
-// * @brief
-// *
-// * @param s
-// * @param fd
-// */
-//void	ft_putstr_fd(char *s, int fd)
-//{
-//	int	i;
+/**
+ * @brief writes string 's' to 'fd'
+ *
+ * @param s string to write
+ * @param fd file descriptor to write to
+ */
+void	ft_putstr_fd(char *s, int fd)
+{
+	int	i;
 
-//	i = 0;
-//	while (s[i])
-//	{
-//		ft_putchar_fd(s[i], fd);
-//		i++;
-//	}
-//}
+	i = 0;
+	while (s[i])
+	{
+		ft_putchar_fd(s[i], fd);
+		i++;
+	}
+}
