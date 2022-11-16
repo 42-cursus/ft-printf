@@ -13,7 +13,7 @@
 #include "libft.h"
 
 /**
- * @brief
+ * @brief applies function 'f' on each character in string 's'
  *
  * @param s string to iterate.
  * @param f function to apply to each character
