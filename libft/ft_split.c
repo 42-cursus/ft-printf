@@ -17,7 +17,6 @@
 /// USE FREE
 /// USE FREE
 /// USE FREE
-/// USE FREE
 
 static int	count_lines(char const *str, char, char *dst)
 {
@@ -121,15 +120,30 @@ char	**ft_split(char const *s, char c)
 	return (tab);
 }
 
-int	main(void)
-{
-	char	*string = "    miche non c pas le brasil ococo    chanel";
-	char	splitter = ' ';
-	//char	**result = ft_split(string, splitter);
-	int		lines = count_lines(string, splitter);
-	//char	**expected = ((char*[6]){"split", "this", "for", "me", "!", NULL});
+//int	main(void)
+//{
+//	char	*string = "    miche non c pas le brasil ococo    chanel";
+//	char	splitter = ' ';
+//	//char	**result = ft_split(string, splitter);
+//	int		lines = count_lines(string, splitter);
+//	//char	**expected = ((char*[6]){"split", "this", "for", "me", "!", NULL});
 
-	printf("\nCount lines\n\treturn = %d", lines);
-	//printf("\nResult = %s", result);
-	return (0);
+//	printf("\nCount lines\n\treturn = %d", lines);
+//	//printf("\nResult = %s", result);
+//	return (0);
+//}
+
+//#include <stdio.h>
+int main()
+{
+    char *str = "           J'aime les nouilles , mais je prefere le poney          Yes Daddy    ";
+    char charset = ' ';
+    char **all_words = ft_split(str, charset);
+    int index = 0;
+    while (all_words[index])
+    {
+        printf("%s\n",all_words[index]);
+        index++;
+    }
+
 }
