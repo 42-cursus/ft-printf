@@ -3,7 +3,7 @@ set fish_greeting
 
 #
 ## Quick aliases
-# 
+#
 
 alias v='vim'
 alias ll='ls -lAv'
@@ -19,6 +19,8 @@ alias checkdontca="norm ex*/ft*.c ; gcc -Wextra -Werror -Wall */ft*.c"
 alias fishreload="source ~/.config/fish/config.fish"
 alias modfish="vim ~/.config/fish/config.fish"
 
+alias yocheckm8="/Users/croy/francinette/tester.sh"
+
 #alias z=
 
 # git general aliases
@@ -27,7 +29,7 @@ alias gls="git ls-files"
 alias gad="git add ."
 alias gpll="git pull"
 alias gpsh="git push"
-alias gcm="git commit -am"
+alias gcm="git commit -m"
 alias gbr="git branch"
 alias gckt="git checkout"
 alias ginit="git init"
