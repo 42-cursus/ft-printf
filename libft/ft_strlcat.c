@@ -12,16 +12,6 @@
 
 #include "libft.h"
 
-/* appends src at the end of dst
- appends at most dstsize - 1
- src and dst must be null terminated
- cat and null terminate if byte free in dst > 0
- dstsize - 1 to
-
-	src + dest
-		dstsize - 1
-		appends at most dstsize - strlen(dst) - 1 characters*/
-
 /**
  * @brief string concatenation of dst = dst+src. will NULL terminate unless dstsize=0 or dst > dstsize
  *
@@ -32,21 +22,21 @@
  */
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
-	size_t	i;
-	int		src_size;
-	int		dst_size;
+	size_t src_len;
+	size_t	dst_len;
 
-	src_size = 0;
-	dst_size = 0;
-	i = 0;
-	while (src[src_size])
-		src_size++;
-	while (dst[dst_size])
-		dst_size++;
-	while (src[i] && i < dstsize - 1)
+	src_len = 0;
+	dst_len = 0;
+	if ((!dst || !src) && dstsize == 0)
+		return (0);
+	while (dst[dst_len] && dst_len < dstsize)
+		dst_len++;
+	while (src[src_len] && src_len + dst_len + 1 < dstsize)
 	{
-		dst[dstsize + i] = src[i];
-		i++;
+		dst[dst_len + src_len] = src[src_len];
+		src_len++;
 	}
-	return (dstsize + src_size);
+	if (dst_len < dstsize)
+		dst[dst_len + src_len] = 0;
+	return (dst_len + ft_strlen(src));
 }

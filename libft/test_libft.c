@@ -249,6 +249,19 @@ int	main(void)
 }
 
 
+//int main(void)
+//{
+//	char *string = NULL;
+//	char *trim = " ";
+//	char *dst;
+//	//start_offset(string, trim);
+//	//end_offset(string, trim);
+//	dst = ft_strtrim(string, trim);
+//	printf("\nft_strtrim\n\treturn = %s", dst);
+//	return (0);
+//}
+
+
 
 
 int	main ()
