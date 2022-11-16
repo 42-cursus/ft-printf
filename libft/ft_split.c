@@ -99,15 +99,15 @@ char	**ft_split(char const *s, char c)
 
 	i = 0;
 	j = 0;
-	dst = ft_strtrim(s, (const char *)&c);
-	lines = count_lines(dst, c);
+	dst = ft_strtrim(s, (const char *)&c); // remove separator on both sides
+	lines = count_lines(dst, c); // count number of lines to malloc
 	//count_char(dst, char c, 0);
-	tab = malloc(sizeof(char *) * (lines));
+	tab = malloc(sizeof(char *) * (lines)); // malloc the table
 
 	len = 0;
 	while (i < lines)
 	{
-		len += count_char(dst, c, len);
+		len = count_char(dst, c, len);
 		dst[i] = malloc(sizeof(char) * (len + 1));
 	}
 }
