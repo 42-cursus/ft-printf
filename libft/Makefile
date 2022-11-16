@@ -1,6 +1,7 @@
 NAME = libft.a
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
+RM = rm -rf
 SRC = ft_atoi.c \
 	ft_isalpha.c \
 	ft_isprint.c \
@@ -28,28 +29,27 @@ SRC = ft_atoi.c \
 	ft_strjoin.c \
 	ft_strtrim.c \
 	ft_split.c \
-	ft_itoa.c \
-	ft_putchar_fd.c \
+	ft_itoa.c\
+	#ft_putchar_fd.c \
 	ft_putstr_fd.c \
 	ft_putendl_fd.c \
 	ft_putnbr_fd.c
 
 OBJ = $(SRC:.c=.o)
 
-all: prog
+all: $(NAME)
 
-prog: $(OBJ)
-#	$(CC) $(CFLAGS) -o $(NAME) $(SRC)
+$(NAME): $(OBJ)
 	ar rc $(NAME) $(OBJ)
 
-%.o: %.c
-	$(CC) -o $@ -c $<
+%.o: %.c Makefile
+	$(CC) $(CFLAGS) -o $@ -c $<
 
 clean:
-	rm -f *.o
+	$(RM) $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
 
