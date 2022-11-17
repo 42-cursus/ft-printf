@@ -12,6 +12,79 @@
 
 #include "libft.h"
 
+static void	free_tab(char **tab)
+{
+	int	i;
+
+	i = 0;
+	while (tab[i])
+		free(tab[i++]);
+	free(tab);
+}
+
+static int	count_lines(char const *str, char c)
+{
+	int i;
+	int lines;
+
+	i = 0;
+	lines = 0;
+	while (str[i])
+	{
+		if (str[i] != c && (str[i + 1] == c || !str[i + 1]))
+			lines++;
+		i++;
+	}
+	return (lines);
+}
+
+static char	*count_char(char *s1, char c)
+{
+	int		i;
+	int		len;
+	char	*dst;
+
+	i = 0;
+	len = 0;
+	while (s1[len] && s1[len] != c)
+		len++;
+	dst = malloc(sizeof(char) * (len + 1));
+	if (!dst)
+		return (NULL);
+	while (i < len)
+	{
+		dst[i] = s1[i];
+		i++;
+	}
+	dst[i] = '\0';
+	return (dst);
+}
+
+// Get
+static void	set_string(char **tab, char *str, char c)
+{
+	int	i;
+	int	was_sep;
+	int	lines;
+
+	i = 0;
+	was_sep = 1;
+	lines = 0;
+	while (str[i])
+	{
+		//if (str[i] != c && (str[i + 1] != c || !str[i + 1]))
+		if (str[i] != c && was_sep)
+		{
+			tab[lines] = count_char(str + i, c);
+			if (!tab[lines])
+				return (free_tab(tab));
+			lines++;
+		}
+		was_sep = (str[i] == c);
+		i++;
+	}
+}
+
 /**
  * @brief allocates a memory area and returns an array of strings
  * obtained by splitting 's' using the character 'c' as a delimiter.
@@ -22,102 +95,21 @@
  * @return char** array of new strings resulting from the split,
  * NULL if allocation fails
  */
-static int	ft_count_words(char const *s, char c)
-{
-	int	i;
-	int	is_prev_sep;
-	int	count;
-
-	i = 0;
-	is_prev_sep = 1;
-	count = 0;
-	while (s[i])
-	{
-		if (s[i] != c && is_prev_sep)
-			count++;
-		is_prev_sep = (s[i] == c);
-		i++;
-	}
-	return (count);
-}
-
-static char	**ft_free(char **s)
-{
-	int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		free(s[i]);
-		i++;
-	}
-	free(s[i]);
-	return (NULL);
-}
-
-static char	*get_word(char *s1, char c)
-{
-	int		len;
-	int		i;
-	char	*dest;
-
-	len = 0;
-	while (s1[len] && s1[len] != c)
-		len++;
-	dest = (char *)malloc((len + 1) * sizeof(char));
-	if (!dest)
-		return (NULL);
-	i = 0;
-	while (i < len)
-	{
-		dest[i] = s1[i];
-		i++;
-	}
-	dest[i] = '\0';
-	return (dest);
-}
-
-static void	set_words(char **split, char *s, char c)
-{
-	int	i;
-	int is_prev_sep;
-	int	count;
-
-	i = 0;
-	is_prev_sep = 1;
-	count = 0;
-	while (s[i])
-	{
-		if (s[i] != c && is_prev_sep)
-		{
-			split[count] = get_word(s + i, c);
-			if (!split[count])
-			{
-				ft_free(split);
-				return ;
-			}
-			count++;
-		}
-		is_prev_sep = (s[i] == c);
-		i++;
-	}
-}
-
 char	**ft_split(char const *s, char c)
 {
-	int		word_count;
-	char	**split;
+	int		lines;
+	char	**tab;
 
-	word_count = ft_count_words(s, c);
 	if (!s)
 		return (NULL);
-	split = malloc(sizeof(char *) * (word_count + 1));
-	if (!split)
+	lines = count_lines(s, c);
+	tab = malloc(sizeof(char *) * (lines + 1));
+	if (!tab)
 		return (NULL);
-	set_words(split, (char *)s, c);
-	if (split)
-		split[word_count] = NULL;
-	return (split);
+	set_string(tab, (char *)s, c);
+	if (tab)
+		tab[lines] = NULL;
+	return (tab);
 }
 
 //#include <stdio.h>

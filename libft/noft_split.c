@@ -55,6 +55,7 @@ static int	count_char(const char *str, char c, int offset)
 	while (str[offset] == c) // remove spaces from the start
 		offset++;
 	//printf("\n\tstr = '%s'", str);
+
 	printf("\nspaces = %d", i);
 	while (str[offset + len]) // while the string is still  not empty
 	{
@@ -143,6 +144,10 @@ char	**ft_split(char const *s, char c)
 	lines = count_lines(s, c); // count number of lines to malloc
 	tab = malloc(sizeof(char *) * (lines + 1)); // malloc the table with extra line for null
 	//count_char(dst, char c, 0);
+
+	tab[i] = ft_substr(s, )
+
+
 
 	len = 0;
 	while (i < lines)
