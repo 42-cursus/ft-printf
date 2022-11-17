@@ -3,80 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: thmeyer <thmeyer@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/11/15 10:17:41 by croy              #+#    #+#             */
-/*   Updated: 2022/11/15 10:17:41 by croy             ###   ########lyon.fr   */
+/*   Created: 2022/11/15 10:03:24 by thmeyer           #+#    #+#             */
+/*   Updated: 2022/11/17 16:18:00 by thmeyer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
-
-/// USE FREE
-/// USE FREE
-/// USE FREE
-/// USE FREE
-static int	count_lines(char const *str, char c)
-{
-	int i;
-	int lines;
-
-	i = 0;
-	lines = 0;
-	while (str[i])
-	{
-		if (str[i] != c && (str[i + 1] == c || !str[i + 1]))
-		{
-			lines++; // nouveau mot
-		}
-		i++;
-	}
-	return (lines);
-}
-
-//static int	count_lines(char const *str, char c)
-//{
-//	int		i;
-//	int		j;
-//	int		index;
-//	int		lines;
-
-//	i = 0;
-//	j = 0;
-//	lines = 1;
-//	while (str[i])
-//	{
-//		if (str[i] != c && (str[i + 1] == c || !str[i + 1]))
-//		{
-//			dst[j] = malloc(sizeof(char) * (ft_strlen(dst) - i + 1));
-//			lines++; // nouveau mot
-//			dst[j] = ft_substr(dst, i, ft_strlen(dst) - i);
-
-//		}
-//		i++;
-//	}
-//	while (i < lines)
-//	{
-//		ft_substr(dst, )
-//	}
-
-//	return (lines);
-//}
-
-//static int	count_char(char *str, char c, int offset)
-//{
-//	int	len;
-
-//	len = 0;
-//	while (str[offset + len])
-//	{
-//		if (str[offset + len] != c)
-//			len++;
-//		//return (len);
-//	}
-//	return (len);
-//}
 
 /**
  * @brief allocates a memory area and returns an array of strings
@@ -88,79 +22,115 @@ static int	count_lines(char const *str, char c)
  * @return char** array of new strings resulting from the split,
  * NULL if allocation fails
  */
-char	**ft_split(char const *s, char c)
+static int	ft_count_words(char const *s, char c)
 {
-	int		i;
-	int		j;
-	int		lines;
-	int		len;
-	char	*dst;
-	char	**tab;
+	int	i;
+	int	is_prev_sep;
+	int	count;
 
 	i = 0;
-	j = 0;
-	dst = ft_strtrim(s, (const char *)&c); // remove separator on both sides
-	lines = count_lines(dst, c); // count number of lines to malloc
-	//count_char(dst, char c, 0);
-	tab = malloc(sizeof(char *) * (lines)); // malloc the table
+	is_prev_sep = 1;
+	count = 0;
+	while (s[i])
+	{
+		if (s[i] != c && is_prev_sep)
+			count++;
+		is_prev_sep = (s[i] == c);
+		i++;
+	}
+	return (count);
+}
+
+static char	**ft_free(char **s)
+{
+	int	i;
+
+	i = 0;
+	while (s[i])
+	{
+		free(s[i]);
+		i++;
+	}
+	free(s[i]);
+	return (NULL);
+}
+
+static char	*get_word(char *s1, char c)
+{
+	int		len;
+	int		i;
+	char	*dest;
 
 	len = 0;
-	while (i < lines)
+	while (s1[len] && s1[len] != c)
+		len++;
+	dest = (char *)malloc((len + 1) * sizeof(char));
+	if (!dest)
+		return (NULL);
+	i = 0;
+	while (i < len)
 	{
-		len = count_char(dst, c, len);
-		dst[i] = malloc(sizeof(char) * (len + 1));
+		dest[i] = s1[i];
+		i++;
+	}
+	dest[i] = '\0';
+	return (dest);
+}
+
+static void	set_words(char **split, char *s, char c)
+{
+	int	i;
+	int is_prev_sep;
+	int	count;
+
+	i = 0;
+	is_prev_sep = 1;
+	count = 0;
+	while (s[i])
+	{
+		if (s[i] != c && is_prev_sep)
+		{
+			split[count] = get_word(s + i, c);
+			if (!split[count])
+			{
+				ft_free(split);
+				return ;
+			}
+			count++;
+		}
+		is_prev_sep = (s[i] == c);
+		i++;
 	}
 }
 
-
-
-
-//	if (!tab)
-//		return (NULL);
-//	while (s[i])
-//	{
-//		if (s[i] != c)
-//		{
-//			tab[j][len] = s[i];
-//			len++;
-//			//i++;
-//		}
-//		else
-//		{
-//			len = 0;
-//			if (s[i + 1] != c)
-//				j++;
-//		}
-//		i++;
-//	}
-//	tab[j][len] = 0;
-//	return (tab);
-//}
-
-int	main(void)
+char	**ft_split(char const *s, char c)
 {
-	char	*string = "    miche non c pas le brasil ococo    chanel";
-	char	splitter = ' ';
-	//char	**result = ft_split(string, splitter);
-	int		lines = count_lines(string, splitter);
-	//char	**expected = ((char*[6]){"split", "this", "for", "me", "!", NULL});
-//
-	printf("\nCount lines\n\treturn = %d", lines);
-	//printf("\nResult = %s", result);
-	return (0);
+	int		word_count;
+	char	**split;
+
+	word_count = ft_count_words(s, c);
+	if (!s)
+		return (NULL);
+	split = malloc(sizeof(char *) * (word_count + 1));
+	if (!split)
+		return (NULL);
+	set_words(split, (char *)s, c);
+	if (split)
+		split[word_count] = NULL;
+	return (split);
 }
-//
+
+//#include <stdio.h>
 //int main()
 //{
-    //char *str = "           J'aime les nouilles , mais je prefere le poney          Yes Daddy    ";
-    //char charset = ' ';
-    //char **all_words = ft_split(str, charset);
-    //int index = 0;
-    //while (all_words[index])
-    //{
-        //printf("%s\n",all_words[index]);
-        //index++;
-    //}
-//
+//	printf("\nft_split :\n");
+//    char *str = "    split   this for    me ";
+//    char charset = ' ';
+//    char **all_words = ft_split(str, charset);
+//    int index = 0;
+//    while (all_words[index])
+//    {
+//        printf("%s\n",all_words[index]);
+//        index++;
+//    }
 //}
-//

@@ -44,7 +44,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	ar rc $(NAME) $(OBJ)
 
-%.o: %.c Makefile
+%.o: %.c Makefile libft.h
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 clean:
