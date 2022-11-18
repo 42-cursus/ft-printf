@@ -10,4 +10,19 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 
+/**
+ * @brief adds a node 'new' at the end of the list 'lst'
+ *
+ * @param lst address of the pointer of the first link of the list
+ * @param new address of the pointer to add at the end of the list
+ */
+void ft_lstadd_back(t_list **lst, t_list *new)
+{
+	if (!lst)
+		return ;
+	t_list	*last;
+	last = ft_lstlast(*lst);
+	last->next=new;
+}
