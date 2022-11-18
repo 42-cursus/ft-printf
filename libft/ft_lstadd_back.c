@@ -20,9 +20,21 @@
  */
 void ft_lstadd_back(t_list **lst, t_list *new)
 {
-	if (!lst)
-		return ;
-	t_list	*last;
-	last = ft_lstlast(*lst);
-	last->next=new;
+	if (!*lst)
+		*lst = new;
+	//t_list *last;
+	//lst = ft_lstlast(lst);
+	t_list	*dst;
+	dst = *lst;
+	while (dst->next)
+	{
+		dst = dst->next;
+	}
+	dst->next = new;
 }
+
+	//if (!lst)
+	//	return ;
+	//t_list	*last;
+	//last = ft_lstlast(*lst);
+	//last->next=new;
