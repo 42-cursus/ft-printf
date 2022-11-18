@@ -12,18 +12,28 @@
 
 #include "libft.h"
 
-///**
-// * @brief
-// *
-// * @param n
-// * @param fd
-// */
-//void ft_putnbr_fd(int n, int fd)
-//{
+/**
+ * @brief Writes 'n' to the file descriptor
+ *
+ * @param n the number to write
+ * @param fd file descriptor to write to
+ */
+void ft_putnbr_fd(int n, int fd)
+{
+	unsigned int	np;
 
-
-//	//ft_putstr_fd((char *)n, fd);
-//}
-
-
-// need to convert n to unsigned int or a long
+	if (n < 0)
+	{
+		ft_putchar_fd('-', fd);
+		np = n * -1;
+	}
+	else
+		np = n;
+	if (np < 10)
+		ft_putchar_fd(np + 48, fd);
+	else
+	{
+		ft_putnbr_fd(np / 10, fd);
+		ft_putnbr_fd(np % 10, fd);
+	}
+}
