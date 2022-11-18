@@ -91,20 +91,20 @@ char	*ft_itoa(int n)
 }
 
 //#include
-int	main ()
-{
-	int	nbr = 42069;
+//int	main ()
+//{
+//	int	nbr = 42069;
 
-	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
-	//printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
-	//char *result = ft_itoa(nbr);
-	ft_itoa(nbr);
-	//ft_recursive_power(nbr, 5);
-	//int	power = 2;
-	//printf("\n%d^10 %d = %d", nbr, power, nbr / ft_recursive_power(10, power));
+//	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
+//	//printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
+//	//char *result = ft_itoa(nbr);
+//	ft_itoa(nbr);
+//	//ft_recursive_power(nbr, 5);
+//	//int	power = 2;
+//	//printf("\n%d^10 %d = %d", nbr, power, nbr / ft_recursive_power(10, power));
 
 
 
-	//printf("\n\tlength of nbr \t= %s", result);
-	return (0);
-}
+//	//printf("\n\tlength of nbr \t= %s", result);
+//	return (0);
+//}
