@@ -18,7 +18,7 @@
  * @param n the number to write
  * @param fd file descriptor to write to
  */
-void ft_putnbr_fd(int n, int fd)
+void	ft_putnbr_fd(int n, int fd)
 {
 	unsigned int	np;
 

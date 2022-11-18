@@ -13,7 +13,8 @@
 #include "libft.h"
 
 /**
- * @brief string concatenation of dst = dst+src. will NULL terminate unless dstsize=0 or dst > dstsize
+ * @brief string concatenation of dst = dst+src.
+ * will NULL terminate unless dstsize=0 or dst > dstsize
  *
  * @param dst destination string
  * @param src string to add to dst
@@ -22,7 +23,7 @@
  */
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
-	size_t src_len;
+	size_t	src_len;
 	size_t	dst_len;
 
 	src_len = 0;
