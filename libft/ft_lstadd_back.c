@@ -24,13 +24,16 @@ void ft_lstadd_back(t_list **lst, t_list *new)
 		*lst = new;
 	//t_list *last;
 	//lst = ft_lstlast(lst);
-	t_list	*dst;
-	dst = *lst;
-	while (dst->next)
+	else
 	{
-		dst = dst->next;
+		t_list	*dst;
+		dst = *lst;
+		while (dst->next)
+		{
+			dst = dst->next;
+		}
+		dst->next = new;
 	}
-	dst->next = new;
 }
 
 	//if (!lst)
