@@ -12,6 +12,14 @@
 
 #include "libft.h"
 
+/**
+ * @brief allocates a memory area and returns a new node
+ * The member variable ’content’ is initialised with value of param ’content’.
+ * The variable ’next’ is initialized to NULL
+ *
+ * @param content content to create the node with
+ * @return t_list* new node
+ */
 t_list	*ft_lstnew(void *content)
 {
 	t_list	*dst;
