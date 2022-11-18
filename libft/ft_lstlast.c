@@ -10,4 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 
+t_list *ft_lstlast(t_list *lst)
+{
+	if (!lst)
+		return (NULL);
+	t_list	*dst;
+	while (lst)
+	{
+		dst = lst;
+		lst = lst->next;
+	}
+	return(dst);
+}
