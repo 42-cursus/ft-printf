@@ -18,13 +18,13 @@
  * @param s string to iterate.
  * @param f function to apply to each character
  */
-void ft_striteri(char *s, void (*f)(unsigned int, char*))
+void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
-	int		i;
+	int	i;
 
 	i = 0;
 	if (!s)
-		return;
+		return ;
 	while (s[i])
 	{
 		f(i, &s[i]);
