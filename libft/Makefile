@@ -1,6 +1,9 @@
 NAME = libft.a
+HEADER = libft.h
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
+AR = ar
+ARFLAGS = -rcs
 RM = rm -rf
 SRC = ft_atoi.c \
 	ft_isalpha.c \
@@ -36,15 +39,20 @@ SRC = ft_atoi.c \
 	ft_putstr_fd.c \
 	ft_putendl_fd.c \
 	ft_putnbr_fd.c
+SRC_BONUS = ft_lstnew.c
 
 OBJ = $(SRC:.c=.o)
+OBJ_BONUS = $(SRC_BONUS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	ar rc $(NAME) $(OBJ)
+	${AR} ${ARFLAGS} $(NAME) $(OBJ)
 
-%.o: %.c Makefile libft.h
+bonus: $(OBJ) ${OBJ_BONUS}
+	${AR} ${ARFLAGS} $(NAME) $(OBJ) ${OBJ_BONUS}
+
+%.o: %.c Makefile ${HEADER}
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 clean:
@@ -55,4 +63,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all prog clean fclean re
+.PHONY: all bonus clean fclean re

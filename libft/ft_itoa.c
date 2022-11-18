@@ -13,14 +13,20 @@
 #include "libft.h"
 #include <stdio.h>
 
-int	ft_intlen(int nbr)
+/**
+ * @brief takes an int and counts its len
+ *
+ * @param nbr number to check the length of
+ * @return int the length of the int
+ */
+static int	ft_intlen(int nbr)
 {
 	int	len;
 
 	len = 0;
 	if (nbr == 0)
 		len++;
-	while (nbr > 0)
+	while (nbr != 0)
 	{
 		nbr /= 10;
 		len++;
@@ -28,7 +34,8 @@ int	ft_intlen(int nbr)
 	return (len);
 }
 
-int	ft_recursive_power(int nb, int power)
+//used to know the dividing power
+static int	ft_recursive_power(int nb, int power)
 {
 	if (power < 0)
 		return (0);
@@ -38,56 +45,66 @@ int	ft_recursive_power(int nb, int power)
 }
 
 /**
- * @brief convert an int to a string
+ * @brief allocates a memory area and convert an int to a string
  *
  * @param n int to convert
  * @return char* converted string
  */
 char	*ft_itoa(int n)
 {
+	char	*dst;
 	int		i;
-	int		nb_left;
 	int		len;
-	int		power;
-	char	*str;
+	int		sign;
 
 	i = 0;
+	sign = 0;
 	len = ft_intlen(n);
-	power = len;
-	// add +1 for negative sign
-	str = malloc(sizeof(char) * len);
-	// protect malloc
-	if (!str)
-		return (NULL);
+	// si le signe est negatif, ajouter 1 en espace au malloc
 	if (n < 0)
+		sign = 1;
+	dst = malloc(sizeof(char) * (len + sign + 1));
+	if (!dst)
+		return (NULL);
+
+	// si negatif, print - and remove the negative sign
+	if (sign)
 	{
-		str[i++] = '-';
+		printf("\nc negatif");
+		dst[i++] = '-';
 		n *= -1;
-		len++;
-		//printf("\tstr[i] = %c", str[i - 1]);
-		//printf("\tn = %d", n);
 	}
-	while (i < len)
+
+	// tant que n / 10^x est superieur a 0 il reste quelque chose a mettre dans str
+	printf("\nlen = %d", len);
+	printf("\nn = %d", n);
+	while (n / ft_recursive_power(10, --len) > 0)
 	{
-		//printf("\n\ni = %d \tlen = %d", i, len);
-		//printf("\tn = %d", n);
-		//printf("\tpower = %d", len);
-		nb_left = n / ft_recursive_power(10, --power);
-		n = n % ft_recursive_power(10, power);
-		str[i] = nb_left + 48;
-		//printf("\nnb_left = %d", nb_left);
-		//printf("\t\tn = %d", n);
-		//printf("\tstr[%d] = %c", i, str[i]);
+		n = n % ft_recursive_power(10, len); // 2069
+		dst[len] = n / ft_recursive_power(10, len) + 48; // 4
+		printf("\nn = %d\tdst[%d] = %c", n, i, dst[i]);
 		i++;
 	}
-	return (str);
+	dst[i] = 0;
+	printf("\nlawl = %s", dst);
+	return (dst);
 }
 
-//int	main ()
-//{
-//	int	nbr = -420;
+//#include
+int	main ()
+{
+	int	nbr = 42069;
 
-//	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
-//	printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
-//	return (0);
-//}
+	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
+	//printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
+	//char *result = ft_itoa(nbr);
+	ft_itoa(nbr);
+	//ft_recursive_power(nbr, 5);
+	//int	power = 2;
+	//printf("\n%d^10 %d = %d", nbr, power, nbr / ft_recursive_power(10, power));
+
+
+
+	//printf("\n\tlength of nbr \t= %s", result);
+	return (0);
+}
