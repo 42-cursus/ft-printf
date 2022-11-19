@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "libft.h": "c"
+    },
+    "editor.renderWhitespace": "all",
+    "editor.insertSpaces": false
+}
