@@ -6,7 +6,7 @@
 /*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/18 17:34:54 by croy              #+#    #+#             */
-/*   Updated: 2022/11/18 17:34:55 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/19 20:41:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,11 @@
  */
 void ft_lstadd_front(t_list **lst, t_list *new)
 {
-	if (!new)
-		new->content = NULL;
-	new->next = (*lst);
-	(*lst) = new;
+	if (!*lst)
+		*lst = new;
+	else
+	{
+		new->next = *lst;
+		*lst = new;
+	}
 }
