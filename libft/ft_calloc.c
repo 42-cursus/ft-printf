@@ -6,11 +6,12 @@
 /*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/11 19:02:54 by croy              #+#    #+#             */
-/*   Updated: 2022/11/11 19:02:55 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/19 12:12:41 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdint.h>
 
 /**
  * @brief allocates memory and assign at 0
