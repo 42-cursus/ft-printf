@@ -18,11 +18,10 @@
  * @param lst node to free
  * @param del address of the function used to delete the content of 'lst'
  */
-void ft_lstdelone(t_list *lst, void (*del)(void*))
+void	ft_lstdelone(t_list *lst, void (*del)(void*))
 {
-	if (!lst)
+	if (!lst || !del)
 		return ;
 	del(lst->content);
 	free(lst);
-
 }

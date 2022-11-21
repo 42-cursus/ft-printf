@@ -20,9 +20,9 @@
  */
 int	ft_atoi(const char *str)
 {
-	int	i;
-	int	result;
-	int	sign;
+	int		result;
+	size_t	i;
+	size_t	sign;
 
 	i = 0;
 	result = 0;

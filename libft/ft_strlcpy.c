@@ -23,7 +23,7 @@
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;
-	int		src_size;
+	size_t	src_size;
 
 	i = 0;
 	src_size = 0;

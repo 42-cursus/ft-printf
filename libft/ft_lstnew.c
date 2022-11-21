@@ -30,5 +30,5 @@ t_list	*ft_lstnew(void *content)
 		dst->content = content;
 		dst->next = 0;
 	}
-	return(dst);
+	return (dst);
 }

@@ -24,12 +24,3 @@ int	ft_toupper(int c)
 		return ((unsigned char)(c - 32));
 	return (c);
 }
-
-//int	main ()
-//{
-//	int	ltr = 'a';
-
-//	printf("\nReal:\n\treturn \t= %d\n", toupper(ltr));
-//	printf("\nMine:\n\treturn \t= %d", ft_toupper(ltr));
-//	return (0);
-//}

@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdint.h>
 
 /**
  * @brief allocates memory and assign at 0

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/11/15 10:17:41 by croy              #+#    #+#             */
-/*   Updated: 2022/11/19 15:10:18 by croy             ###   ########lyon.fr   */
+/*   Created: 2022/11/21 13:18:44 by croy              #+#    #+#             */
+/*   Updated: 2022/11/21 13:18:47 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	free_tab(char **tab)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (tab[i])
@@ -24,8 +24,8 @@ static void	free_tab(char **tab)
 
 static int	count_lines(char const *str, char c)
 {
-	int i;
-	int lines;
+	size_t	i;
+	size_t	lines;
 
 	i = 0;
 	lines = 0;
@@ -40,8 +40,8 @@ static int	count_lines(char const *str, char c)
 
 static char	*count_char(char *s1, char c)
 {
-	int		i;
-	int		len;
+	size_t	i;
+	size_t	len;
 	char	*dst;
 
 	i = 0;
@@ -60,19 +60,17 @@ static char	*count_char(char *s1, char c)
 	return (dst);
 }
 
-// Get
 static void	set_string(char **tab, char *str, char c)
 {
-	int	i;
-	int	was_sep;
-	int	lines;
+	size_t	i;
+	size_t	lines;
+	size_t	was_sep;
 
 	i = 0;
 	was_sep = 1;
 	lines = 0;
 	while (str[i])
 	{
-		//if (str[i] != c && (str[i + 1] != c || !str[i + 1]))
 		if (str[i] != c && was_sep)
 		{
 			tab[lines] = count_char(str + i, c);
@@ -97,7 +95,7 @@ static void	set_string(char **tab, char *str, char c)
  */
 char	**ft_split(char const *s, char c)
 {
-	int		lines;
+	size_t	lines;
 	char	**tab;
 
 	if (!s)
@@ -111,18 +109,3 @@ char	**ft_split(char const *s, char c)
 		tab[lines] = NULL;
 	return (tab);
 }
-
-//#include <stdio.h>
-//int main()
-//{
-//	printf("\nft_split :\n");
-//    char *str = "    split   this for    me ";
-//    char charset = ' ';
-//    char **all_words = ft_split(str, charset);
-//    int index = 0;
-//    while (all_words[index])
-//    {
-//        printf("%s\n",all_words[index]);
-//        index++;
-//    }
-//}

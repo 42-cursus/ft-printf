@@ -14,8 +14,8 @@
 
 static size_t	start_offset(char const *str, char const *trim)
 {
-	int	i;
-	int	j;
+	size_t	i;
+	size_t	j;
 
 	i = 0;
 	j = 0;
@@ -34,8 +34,8 @@ static size_t	start_offset(char const *str, char const *trim)
 
 static size_t	end_offset(char const *str, char const *trim)
 {
-	int	i;
-	int	j;
+	size_t	i;
+	size_t	j;
 
 	i = 0;
 	j = ft_strlen(str) - 1;
@@ -61,11 +61,11 @@ static size_t	end_offset(char const *str, char const *trim)
  */
 char	*ft_strtrim(char const *s1, char const *set)
 {
-	int		i;
-	char	*dst;
-	int		dst_len;
+	size_t	i;
+	size_t	dst_len;
 	size_t	start_off;
 	size_t	end_off;
+	char	*dst;
 
 	i = 0;
 	if (!s1)

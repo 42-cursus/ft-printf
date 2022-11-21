@@ -22,7 +22,7 @@
  */
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	int		i;
+	size_t	i;
 	char	*dst;
 
 	i = 0;

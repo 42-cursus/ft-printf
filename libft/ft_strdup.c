@@ -21,7 +21,7 @@
  */
 char	*ft_strdup(const char *s1)
 {
-	int		i;
+	size_t	i;
 	size_t	s_len;
 	char	*dest;
 

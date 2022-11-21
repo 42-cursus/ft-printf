@@ -22,23 +22,13 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 {
 	t_list	*temp;
 
-	// if 'lst' is empty, 'new' will be the only thing in 'lst' (first and last)
-	// so lst will only be equal to new
 	if (!*lst)
 		*lst = new;
-
-	// if its not empty, then add 'new' at the end
-	// create a var to not change the pointer of lst
-	// temp will be a pointer of the last node
 	else
 	{
 		temp = *lst;
 		while (temp->next)
 			temp = temp->next;
-
-		// once it's at the end of lst, set the 'next' to 'new'
-		// that way it will finish at 'new'
 		temp->next = new;
 	}
-	// could return lst if needed
 }

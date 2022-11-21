@@ -22,7 +22,7 @@
  */
 static int	str_cpy(char *dst, char *src, int index)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (src[i])
@@ -43,7 +43,7 @@ static int	str_cpy(char *dst, char *src, int index)
  */
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	int		index;
+	size_t	index;
 	char	*dst;
 
 	if (!s1 || !s2)

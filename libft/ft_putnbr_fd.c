@@ -20,20 +20,20 @@
  */
 void	ft_putnbr_fd(int n, int fd)
 {
-	unsigned int	np;
+	unsigned int	nbr;
 
 	if (n < 0)
 	{
 		ft_putchar_fd('-', fd);
-		np = n * -1;
+		nbr = n * -1;
 	}
 	else
-		np = n;
-	if (np < 10)
-		ft_putchar_fd(np + 48, fd);
+		nbr = n;
+	if (nbr < 10)
+		ft_putchar_fd(nbr + 48, fd);
 	else
 	{
-		ft_putnbr_fd(np / 10, fd);
-		ft_putnbr_fd(np % 10, fd);
+		ft_putnbr_fd(nbr / 10, fd);
+		ft_putnbr_fd(nbr % 10, fd);
 	}
 }
