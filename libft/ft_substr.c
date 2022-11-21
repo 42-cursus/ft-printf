@@ -31,6 +31,12 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		return (NULL);
 	if (len > ft_strlen(s))
 		len = ft_strlen(s);
+	//else
+	//{
+	//	while (s && s[start + len])
+	//		len++;
+	//}
+
 	dest = malloc(sizeof(char) * len + 1);
 	if (!dest)
 		return (NULL);
@@ -41,4 +47,26 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*res;
+	int		size;
+
+	if (!s)
+		return (NULL);
+	size = 0;
+	if (start < ft_strlen(s))
+		s = s + start;
+	else
+		s = s + ft_strlen(s);
+	while (*s++ && len--)
+		size++;
+	s = s - size - 1;
+	res = ft_calloc(size + 1, sizeof(char));
+	if (!res)
+		return (NULL);
+	ft_strlcpy(res, s, size + 1);
+	return (res);
 }
