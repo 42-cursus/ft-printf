@@ -40,7 +40,7 @@ esac
 #new=$(echo "$to_test" | sed "s/^ft_\(.*\)\\(\.c\)/\1/")
 new=$(echo "$to_test" | sed "s/^ft_\(.*\)/\1/")
 
-# Launch testers
+## Launch testers
 # War machine
 ./libft-war-machine/grademe.sh "$to_test"
 
@@ -57,7 +57,7 @@ fi
 # Unit test
 cd ../libft-unit-test || exit 2
 if [[ -n "$1" ]]; then
-	make f | grep -i $to_test
+	make f | grep -i "$to_test"
 else
 	make f
 fi
