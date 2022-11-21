@@ -69,6 +69,7 @@ clean:
 fclean: clean
 	$(RM) $(NAME)
 
-re: fclean all
+re: fclean
+	make all
 
 .PHONY: all bonus clean fclean re
