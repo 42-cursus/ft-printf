@@ -56,13 +56,3 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	dst[index] = '\0';
 	return (dst);
 }
-
-//int	main ()
-//{
-//	char const		*s1 = "lorem ipsum";
-//	char const		*s2 = "dolor sit amet";
-
-//	//printf("\nReal:\n\treturn \t= %s\n", substr(s1, s2));
-//	printf("\nMine:\n\treturn \t= %s", ft_strjoin(s1, s2));
-//	return (0);
-//}
