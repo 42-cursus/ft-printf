@@ -26,7 +26,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	char	*dst;
 
 	i = 0;
-	if (!s)
+	if (!s || !f)
 		return (NULL);
 	dst = malloc(sizeof(char) * (ft_strlen(s) + 1));
 	if (!dst)
