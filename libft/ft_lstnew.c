@@ -28,7 +28,7 @@ t_list	*ft_lstnew(void *content)
 	if (dst)
 	{
 		dst->content = content;
-		dst->next = 0;
+		dst->next = NULL;
 	}
 	return (dst);
 }
