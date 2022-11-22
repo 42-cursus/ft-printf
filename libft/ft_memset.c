@@ -15,9 +15,9 @@
 /**
  * @brief fill a byte string with a byte value
  *
- * @param b string to fill
- * @param c value to fill with
- * @param len number of bytes to fill of value c
+ * @param b string to fill with 'c'
+ * @param c value to fill 'b' with
+ * @param len number of bytes to fill of value 'c'
  * @return void* string after being filled
  */
 void	*ft_memset(void *b, int c, size_t len)

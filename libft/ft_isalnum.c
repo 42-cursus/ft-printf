@@ -16,7 +16,7 @@
  * @brief check if alphanumberic
  *
  * @param c int to test
- * @return int 1 or 0 if alphanum or notß
+ * @return int 1 or 0 if alphanum or not
  */
 int	ft_isalnum(int c)
 {
@@ -26,12 +26,3 @@ int	ft_isalnum(int c)
 		return (1);
 	return (0);
 }
-
-//int main(void)
-//{
-//	char c = 'Z';
-
-//	printf("Real:%d\n", isalnum(c));
-//	printf("Mine:%d", ft_isalnum(c));
-//	return (0);
-//}

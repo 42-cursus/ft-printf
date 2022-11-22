@@ -17,7 +17,7 @@
  *
  * @param s string to search
  * @param c character to search
- * @param n search within n bytes
+ * @param n search within 'n' bytes
  * @return void* pointer to the byte located or	NULL is not found within n bytes
  */
 void	*ft_memchr(const void *s, int c, size_t n)
@@ -33,16 +33,3 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	}
 	return (NULL);
 }
-
-//#include <stdio.h>
-//#include <string.h>
-//int	main ()
-//{
-//	char	string[] = {-49, 49, 1, -1, 0, -2, 2};
-//	char	chr = -1;
-//	size_t	n = 7;
-
-//	printf("\nReal:\n\treturn\t= %s\n", memchr(string, chr, n));
-//	printf("\nMine:\n\treturn\t= %s", ft_memchr(string, chr, n));
-//	return (0);
-//}

@@ -13,9 +13,9 @@
 #include "libft.h"
 
 /**
- * @brief Writes 'n' to the file descriptor
+ * @brief writes 'n' to the file descriptor
  *
- * @param n the number to write
+ * @param n the number to write to the file descriptor 'fd'
  * @param fd file descriptor to write to
  */
 void	ft_putnbr_fd(int n, int fd)

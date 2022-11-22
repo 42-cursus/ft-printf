@@ -55,6 +55,7 @@ static size_t	end_offset(char const *str, char const *trim)
 /**
  * @brief allocates a memory area and returns a copy of s1 without
  *  set characters from the start and end of the string
+ *
  * @param s1 string to trim
  * @param set characters to trim the s1
  * @return char* the trimmed string or NULL if allocation fails

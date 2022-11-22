@@ -17,7 +17,7 @@
  * using the function 'del' to delete and then free
  * sets the pointer to the list 'lst' to NULL
  *
- * @param lst address of a pointer to a node
+ * @param lst address of a pointer to a node to free
  * @param del address of the function used to delete the content of a node
  */
 void	ft_lstclear(t_list **lst, void (*del)(void*))

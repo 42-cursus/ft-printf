@@ -13,7 +13,7 @@
 #include "libft.h"
 
 /**
- * @brief writes 'c' to 'fd'
+ * @brief writes char 'c' to file descriptor 'fd'
  *
  * @param c char to write
  * @param fd file descriptor in which to write

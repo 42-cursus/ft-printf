@@ -17,7 +17,7 @@
  * applies the function 'f' on the content of each node
  *
  * @param lst address of a pointer to the node
- * @param f address of the function to iretate on 'lst'
+ * @param f address of the function to iterate on 'lst'
  */
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {

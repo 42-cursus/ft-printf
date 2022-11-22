@@ -12,6 +12,12 @@
 
 #include "libft.h"
 
+/**
+ * @brief returns the last node the list 'lst'
+ *
+ * @param lst beginning of the list to through until the last node
+ * @return t_list* last node of the list 'lst'
+ */
 t_list	*ft_lstlast(t_list *lst)
 {
 	t_list	*last;

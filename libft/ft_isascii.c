@@ -13,7 +13,7 @@
 #include "libft.h"
 
 /**
- * @brief check if ascii
+ * @brief check if in ascii table
  *
  * @param c int to test
  * @return int 1 or 0 if ascii or not

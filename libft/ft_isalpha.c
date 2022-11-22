@@ -13,10 +13,10 @@
 #include "libft.h"
 
 /**
- * @brief check if alpha
+ * @brief check if in alphabet
  *
  * @param c int to test
- * @return int 1 or 0 if alpha or not
+ * @return int 1 or 0 if in alphabet or not
  */
 int	ft_isalpha(int c)
 {

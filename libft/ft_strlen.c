@@ -13,7 +13,7 @@
 #include "libft.h"
 
 /**
- * @brief gets the length of a string s
+ * @brief gets the length of a string 's'
  *
  * @param s string to get the length of
  * @return size_t length of string

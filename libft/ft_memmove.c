@@ -13,16 +13,16 @@
 #include "libft.h"
 
 /**
- * @brief copy a string
+ * @brief copy a string in a non destructive manner
  *
  * @param dst destination string
  * @param src source string
- * @param len bytes to copy from src to dst
- * @return void* value of dst
+ * @param len bytes to copy from 'src' to 'dst'
+ * @return void* value of 'dst'
  */
 void	*ft_memmove(void *dst, const void *src, size_t len)
 {
-	size_t		i;
+	size_t	i;
 
 	i = -1;
 	if (!dst && !src)
