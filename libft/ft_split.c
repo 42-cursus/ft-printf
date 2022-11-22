@@ -38,7 +38,7 @@ static int	count_lines(char const *str, char c)
 	return (lines);
 }
 
-static char	*count_char(char *s1, char c)
+static char	*write_word(char *s1, char c)
 {
 	size_t	i;
 	size_t	len;
@@ -73,7 +73,7 @@ static void	set_string(char **tab, char *str, char c)
 	{
 		if (str[i] != c && was_sep)
 		{
-			tab[lines] = count_char(str + i, c);
+			tab[lines] = write_word(str + i, c);
 			if (!tab[lines])
 				return (free_tab(tab));
 			lines++;
