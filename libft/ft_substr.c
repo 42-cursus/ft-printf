@@ -21,52 +21,47 @@
  * @param len character to copy into dst
  * @return char* dst where len character starting from start is copied from src
  */
+#include <stdio.h>
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t	i;
 	char	*dest;
+	int		size;
 
-	i = 0;
+	size = 0;
 	if (!s)
 		return (NULL);
-	if (len > ft_strlen(s))
-		len = ft_strlen(s);
-	//else
-	//{
-	//	while (s && s[start + len])
-	//		len++;
-	//}
-
-	dest = malloc(sizeof(char) * len + 1);
+	printf("\n0 s = '%s'\t start = %u\tlen = %zu", s, start, len);
+	if (start < ft_strlen(s))
+	{
+		s += start;
+		printf("\n1 s = '%s'", s);
+	}
+	else
+	{
+		s += ft_strlen(s);
+		printf("\n2 s = '%s'\tlen = %zu", s, len);
+	}
+	while (*s++ && len--)
+	{
+		size++;
+		printf("\n3 s = '%s'\t size = %d\tlen = %zu", s, size, len);
+	}
+	s = s - size - 1;
+	printf("\n4 s = '%s'", s);
+	dest = ft_calloc(size + 1, sizeof(char));
 	if (!dest)
 		return (NULL);
-	while (start < ft_strlen(s) && i < len && s[start + i])
-	{
-		dest[i] = s[i + start];
-		i++;
-	}
-	dest[i] = '\0';
+	ft_strlcpy(dest, s, size + 1);
 	return (dest);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+int	main ()
 {
-	char	*res;
-	int		size;
+	char const		*str = "quinoa";
+	unsigned int	start = 3;
+	size_t			len = 5;
 
-	if (!s)
-		return (NULL);
-	size = 0;
-	if (start < ft_strlen(s))
-		s = s + start;
-	else
-		s = s + ft_strlen(s);
-	while (*s++ && len--)
-		size++;
-	s = s - size - 1;
-	res = ft_calloc(size + 1, sizeof(char));
-	if (!res)
-		return (NULL);
-	ft_strlcpy(res, s, size + 1);
-	return (res);
+	printf("\n\n\treturn \t= '%s'", ft_substr(str, start, len));
+	return (0);
 }
