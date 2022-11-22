@@ -13,10 +13,10 @@
 #include "libft.h"
 
 /**
- * @brief Iterartes the list 'lst' and applies 'f' on each node
- * and get the result on a new created list.
+ * @brief iterates the list 'lst' and applies 'f' on each node
+ * get the result of 'f' in a new created list 'dst' being returned.
  * If a malloc fails or if the node can't get the content, delete the content of
- * the node with the 'del' function
+ * the node with the 'del' function and free it.
  *
  * @param lst list to iterate and apply 'f' on
  * @param f function to apply on each node of 'lst'
@@ -25,22 +25,22 @@
  */
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*dest;
-	t_list	*element;
+	t_list	*dst;
+	t_list	*node;
 
 	if (!lst || !f || !del)
 		return (NULL);
-	dest = NULL;
+	dst = NULL;
 	while (lst)
 	{
-		element = ft_lstnew(f(lst->content));
-		if (!element)
+		node = ft_lstnew(f(lst->content));
+		if (!node)
 		{
-			ft_lstdelone(dest, del);
+			ft_lstclear(&dst, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&dest, element);
+		ft_lstadd_back(&dst, node);
 		lst = lst->next;
 	}
-	return (dest);
+	return (dst);
 }

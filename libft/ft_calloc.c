@@ -13,21 +13,21 @@
 #include "libft.h"
 
 /**
- * @brief allocates memory and assign at 0
+ * @brief allocates memory area and zeroes it
  *
- * @param count number of objects of byte size
+ * @param count number of objects of byte 'size'
  * @param size byte size of each object
  * @return void* pointer to the allocated memory
  */
 void	*ft_calloc(size_t count, size_t size)
 {
-	char	*dest;
+	char	*dst;
 
 	if (size > 0 && count > SIZE_MAX / size)
 		return (NULL);
-	dest = malloc(count * size);
-	if (!dest)
+	dst = malloc(count * size);
+	if (!dst)
 		return (NULL);
-	ft_bzero(dest, count * size);
-	return (dest);
+	ft_bzero(dst, count * size);
+	return (dst);
 }

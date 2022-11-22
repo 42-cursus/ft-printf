@@ -16,8 +16,8 @@
 /**
  * @brief takes an int and counts its len
  *
- * @param nbr number to check the length of
- * @return int the length of the int
+ * @param nbr int to check the length of
+ * @return int length of 'nbr'
  */
 static int	ft_intlen(long int nbr)
 {
@@ -49,41 +49,26 @@ char	*ft_itoa(int n)
 {
 	unsigned int	nbr;
 	size_t			len;
-	char			*dest;
+	char			*dst;
 
 	len = ft_intlen(n);
-	dest = malloc(sizeof(char) * (len + 1));
-	if (!dest)
+	dst = malloc(sizeof(char) * (len + 1));
+	if (!dst)
 		return (NULL);
-	dest[len--] = '\0';
+	dst[len--] = '\0';
 	if (n == 0)
-		dest[len] = '0';
+		dst[len] = '0';
 	if (n < 0)
 	{
 		nbr = n * -1;
-		dest[0] = '-';
+		dst[0] = '-';
 	}
 	else
 		nbr = n;
 	while (nbr > 0)
 	{
-		dest[len--] = nbr % 10 + 48;
+		dst[len--] = nbr % 10 + 48;
 		nbr /= 10;
 	}
-	return (dest);
+	return (dst);
 }
-
-//int	main ()
-//{
-//	int	nbr = -42069;
-
-//	//printf("\nReal:\n\treturn \t= %d\n", itoa(nbr));
-//	//printf("\nMine:\n\treturn \t= %s", ft_itoa(nbr));
-//	//char *result = ft_itoa(nbr);
-//	ft_itoa(nbr);
-//	//ft_recursive_power(nbr, 5);
-//	//int	power = 2;
-//	//printf("\n%d^10 %d = %d", nbr, power, nbr / ft_recursive_power(10, power));
-//	//printf("\n\tlength of nbr \t= %s", result);
-//	return (0);
-//}

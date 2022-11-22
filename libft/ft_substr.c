@@ -25,43 +25,22 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*dest;
-	int		size;
+	char	*dst;
+	int		dst_len;
 
-	size = 0;
+	dst_len = 0;
 	if (!s)
 		return (NULL);
-	printf("\n0 s = '%s'\t start = %u\tlen = %zu", s, start, len);
 	if (start < ft_strlen(s))
-	{
 		s += start;
-		printf("\n1 s = '%s'", s);
-	}
 	else
-	{
 		s += ft_strlen(s);
-		printf("\n2 s = '%s'\tlen = %zu", s, len);
-	}
 	while (*s++ && len--)
-	{
-		size++;
-		printf("\n3 s = '%s'\t size = %d\tlen = %zu", s, size, len);
-	}
-	s = s - size - 1;
-	printf("\n4 s = '%s'", s);
-	dest = ft_calloc(size + 1, sizeof(char));
-	if (!dest)
+		dst_len++;
+	s = s - dst_len - 1;
+	dst = ft_calloc(dst_len + 1, sizeof(char));
+	if (!dst)
 		return (NULL);
-	ft_strlcpy(dest, s, size + 1);
-	return (dest);
-}
-
-int	main ()
-{
-	char const		*str = "quinoa";
-	unsigned int	start = 3;
-	size_t			len = 5;
-
-	printf("\n\n\treturn \t= '%s'", ft_substr(str, start, len));
-	return (0);
+	ft_strlcpy(dst, s, dst_len + 1);
+	return (dst);
 }
