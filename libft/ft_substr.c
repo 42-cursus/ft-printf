@@ -21,7 +21,6 @@
  * @param len character to copy into dst
  * @return char* dst where len character starting from start is copied from src
  */
-#include <stdio.h>
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
