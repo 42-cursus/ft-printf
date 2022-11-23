@@ -38,7 +38,7 @@ int	ft_atoi(const char *str)
 	while (ft_isdigit(str[i]))
 	{
 		if (result != ((result * 10 + ((str[i] - 48) * sign)) / 10))
-				return ((sign + 1) / 2 / -1);
+			return ((sign + 1) / 2 / -1);
 		result = ((result * 10) + ((str[i] - 48) * sign));
 		i++;
 	}
