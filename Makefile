@@ -1,21 +1,19 @@
-NAME = libft.a
+NAME = libftprintf.a
 HEADER = libft.h
+LIBFT = libft.a
+LIBFT_DIR = libft
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
-AR = ar
-ARFLAGS = -rcs
 RM = rm -rf
-SRC =
 OBJ = $(SRC:.c=.o)
-#OBJ_BONUS = $(SRC_BONUS:.c=.o)
+SRC = ft_printf.c
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	${AR} ${ARFLAGS} $(NAME) $(OBJ)
-
-#bonus: $(OBJ) ${OBJ_BONUS}
-#	${AR} ${ARFLAGS} $(NAME) $(OBJ) ${OBJ_BONUS}
+	$(MAKE) -C $(LIBFT_DIR)
+	cp $(LIBFT_DIR)/$(LIBFT) $(NAME)
+	${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT)
 
 %.o: %.c Makefile ${HEADER}
 	$(CC) $(CFLAGS) -o $@ -c $<
@@ -29,4 +27,7 @@ fclean: clean
 re: fclean
 	make all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all clean fclean re
+
+### your Makefile must not relink.
+#./libft
