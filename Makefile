@@ -20,10 +20,6 @@ OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
-test:
-	@${CC} -o lol.out tests.c $(SRC)
-	./lol.out
-
 $(NAME): $(OBJ)
 	${AR} ${ARFLAGS} $(NAME) $(OBJ)
 
