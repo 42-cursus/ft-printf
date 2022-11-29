@@ -1,4 +1,4 @@
-NAME = libftprintf.a
+NAME = ft_printf.a
 HEADER = ft_printf.h
 
 LIBFT_NAME = libft.a
@@ -24,13 +24,13 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(MAKE) -C $(LIBFT_DIR)
-	cp $(LIBFT_DIR)/$(LIBFT) .
-	${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT)
-    #$(AR) $(ARFLAGS) $(NAME) $(OBJS)
+	cp $(LIBFT_DIR)/$(LIBFT_NAME) .
+	${AR} ${ARFLAGS} $(NAME) $(OBJ)
+#${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT)
 
 %.o: %.c Makefile ${HEADER}
 	$(CC) $(CFLAGS) -o $@ -c $<
-    $(MAKE) clean -C $(LIBFT_DIR)
+	$(MAKE) clean -C $(LIBFT_DIR)
 
 clean:
 	$(RM) $(OBJ) ${OBJ_BONUS}
