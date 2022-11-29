@@ -1,9 +1,6 @@
-NAME = ft_printf.a
+NAME = libftprintf.a
 HEADER = ft_printf.h
-
-LIBFT_NAME = libft.a
 LIBFT_DIR = libft
-LIBFT_HEADER = libft.h
 
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
@@ -12,33 +9,32 @@ ARFLAGS = -rcs
 RM = rm -rf
 
 SRC = ft_printf.c \
-	ft_print_addr.c \
-	ft_print_nbr_base.c \
-	ft_print_unsigned.c \
-	ft_print_stdout.c \
+	print_addr.c \
+	print_hex.c \
+	print_nbr.c \
+	print_stdout.c \
+	print_unsigned.c \
 	$(LIBFT_DIR)/ft_strlen.c
 
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
+test:
+	@${CC} -o lol.out tests.c $(SRC)
+	./lol.out
+
 $(NAME): $(OBJ)
-	$(MAKE) -C $(LIBFT_DIR)
-	cp $(LIBFT_DIR)/$(LIBFT_NAME) .
 	${AR} ${ARFLAGS} $(NAME) $(OBJ)
-#${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT)
 
 %.o: %.c Makefile ${HEADER}
 	$(CC) $(CFLAGS) -o $@ -c $<
-	$(MAKE) clean -C $(LIBFT_DIR)
 
 clean:
-	$(RM) $(OBJ) ${OBJ_BONUS}
+	$(RM) $(OBJ)
 
 fclean: clean
 	$(RM) $(NAME)
-	$(RM) $(LIBFT_NAME)
-	$(MAKE) fclean -C $(LIBFT_DIR)
 
 re: fclean
 	make all
