@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_unsigned.c                                :+:      :+:    :+:   */
+/*   print_unsigned.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 10:59:20 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:22:09 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 13:53:11 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-size_t	ft_print_unsigned(int nbr)
+size_t	print_unsigned(unsigned int nbr)
 {
 	unsigned int	u_nbr;
 	size_t			len;
@@ -24,10 +24,10 @@ size_t	ft_print_unsigned(int nbr)
 		u_nbr = nbr;
 	if (u_nbr >= 10)
 	{
-		len += ft_print_unsigned(u_nbr / 10);
+		len += print_unsigned(u_nbr / 10);
 		u_nbr = u_nbr % 10;
 	}
-	ft_print_char(u_nbr + 48);
+	print_char(u_nbr + 48);
 	len++;
 	return (len);
 }

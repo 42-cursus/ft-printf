@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_stdout.c                                  :+:      :+:    :+:   */
+/*   print_stdout.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 10:55:25 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:22:08 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 13:53:13 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
  * @param c char to write
  * @return int len written to STDOUT
  */
-int	ft_print_char(int c)
+int	print_char(int c)
 {
 	return (write(1, &c, 1));
 }
@@ -29,7 +29,7 @@ int	ft_print_char(int c)
  * @param s string to write
  * @return int len written to STDOUT
  */
-int	ft_print_str(const char *s)
+int	print_str(const char *s)
 {
 	if (!s)
 		return (write(1, "(null)", 6));

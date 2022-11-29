@@ -1,27 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_addr.c                                    :+:      :+:    :+:   */
+/*   print_addr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 10:58:02 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:22:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 13:54:05 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-size_t	ft_print_addr(size_t addr, char *base)
+size_t	print_addr(long unsigned addr, char *base, int start)
 {
 	int	len;
 
 	if (!addr)
-		return (ft_print_str("0x0"));
-	len = ft_print_str("0x");
+		return (print_str("0x0"));
+	len = 0;
+	if (start)
+		len = print_str("0x");
 	if (addr >= 16)
-		len += ft_print_nbr_base((addr / 16), base);
-	//if (addr >= 0)
-	len += ft_print_char(base[addr % 16]);
+		len += print_addr((addr / 16), base, 0);
+	len += print_char(base[addr % 16]);
 	return (len);
 }
