@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/23 16:33:47 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:22:11 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 13:52:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 # include <stdarg.h>
 # include "libft/libft.h"
 
-int		ft_print_char(int c);
-int		ft_print_str(const char *s);
-size_t	ft_print_addr(size_t addr, char *base);
-size_t	ft_print_nbr_base(int nbr, char *base);
-size_t	ft_print_unsigned(int nbr);
+int		ft_printf(const char *format, ...);
+int		print_char(int c);
+int		print_str(const char *s);
+size_t	print_addr(long unsigned addr, char *base, int start);
+size_t	print_nbr(int nbr, char *base);
+size_t	print_hex(unsigned int nbr, char *base);
+size_t	print_unsigned(unsigned int nbr);
 
 
 #endif
