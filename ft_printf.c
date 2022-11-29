@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/28 17:02:44 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:22:10 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 13:51:31 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,23 +20,23 @@ static int	check_type(const char format, va_list arg)
 
 	len = 0;
 	if (format == 'd' || format == 'i') // decimal number (signed and unsigned)
-		return(ft_print_nbr_base(va_arg(arg, int), "0123456789"));
+		return(print_nbr(va_arg(arg, int), "0123456789"));
 	if (format == 'u') // unsigned number
-		return(ft_print_unsigned(va_arg(arg, int)));
+		return(print_unsigned(va_arg(arg, unsigned int)));
 	if (format == 'c') // character
-		return(ft_print_char(va_arg(arg, int)));
+		return(print_char(va_arg(arg, int)));
 	if (format == 's') // string
-		return(ft_print_str(va_arg(arg, char *)));
+		return(print_str(va_arg(arg, char *)));
 	if (format == 'p') // pointer starting with 0x or 0x0 if NULL
-		return (ft_print_addr((long)(va_arg(arg, void *)), "0123456789abcdef"));
+		return (print_addr((va_arg(arg, long unsigned)), "0123456789abcdef", 1));
 	if (format == 'x') // number in hex
-		return (ft_print_nbr_base(va_arg(arg, int), "0123456789abcdef"));
+		return (print_hex(va_arg(arg, unsigned int), "0123456789abcdef"));
 	if (format == 'X') // number in HEX
-		return (ft_print_nbr_base(va_arg(arg, int), "0123456789ABCDEF"));
+		return (print_hex(va_arg(arg, unsigned int), "0123456789ABCDEF"));
 	if (format == '%') // a % sign
-		return (ft_print_char('%'));
+		return (print_char('%'));
 	else
-		len += ft_print_char(format); // if '%a' will display 'a' only
+		len += print_char(format); // if '%a' will display 'a' only
 	return (len);
 }
 
@@ -59,7 +59,7 @@ int ft_printf(const char *format, ...)
 			len += check_type(format[++i], arg);
 		}
 		else if (format[i] != '%')
-			len += ft_print_char(format[i]);
+			len += print_char(format[i]);
 		if (len_temp > len)
 			return (-1);
 		i++;
