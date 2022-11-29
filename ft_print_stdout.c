@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 10:55:25 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:03:53 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 11:15:10 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
  * @param c char to write
  * @return int len written to STDOUT
  */
-size_t	ft_print_char(int c)
+int	ft_print_char(int c)
 {
 	return (write(1, &c, 1));
 }
@@ -29,7 +29,7 @@ size_t	ft_print_char(int c)
  * @param s string to write
  * @return int len written to STDOUT
  */
-size_t	ft_print_str(const char *s)
+int	ft_print_str(const char *s)
 {
 	if (!s)
 		return (write(1, "(null)", 6));

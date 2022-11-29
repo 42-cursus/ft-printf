@@ -6,13 +6,13 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 10:59:20 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 11:00:42 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/29 11:12:21 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-size_t	ft_printunsigned(int nbr)
+size_t	ft_print_unsigned(int nbr)
 {
 	unsigned int	u_nbr;
 	size_t			len;
@@ -24,10 +24,10 @@ size_t	ft_printunsigned(int nbr)
 		u_nbr = nbr;
 	if (u_nbr >= 10)
 	{
-		len += ft_printunsigned(u_nbr / 10);
+		len += ft_print_unsigned(u_nbr / 10);
 		u_nbr = u_nbr % 10;
 	}
-	ft_printchar(u_nbr + 48);
+	ft_print_char(u_nbr + 48);
 	len++;
 	return (len);
 }
