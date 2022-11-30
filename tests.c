@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 11:01:40 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 13:28:34 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/11/30 17:11:47 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	main(void)
 	int		nbr = -10;
 	void	*ptr = str;
 
+	ft_printf("%%        %   %\n");
 	//printf("\t%%d:\n");
 	////printf("\n");
 	//printf("\nmine: taille : %d\n", ft_printf("123456789%"));
@@ -53,9 +54,9 @@ int	main(void)
 	//printf("Testing %%u :\n");
 	//printf("\ntaille : %d\n", ft_printf("mine : %u", -4294967295));
 	//printf("\ntaille : %d\n\n", printf("real : %u", -4294967295));
-	printf("Testing %%x :\n");
-	printf("\t\ttaille : %d\n", ft_printf("mine : %x", nbr));
-	printf("\t\ttaille : %d\n\n", printf("real : %x", nbr));
+	//printf("Testing %%x :\n");
+	//printf("\t\ttaille : %d\n", ft_printf("mine : %x", nbr));
+	//printf("\t\ttaille : %d\n\n", printf("real : %x", nbr));
 	//printf("Testing %%X :\n");
 	//printf("\ntaille : %d\n", ft_printf("mine : %X", X));
 	//printf("\ntaille : %d\n\n", printf("real : %X", X));
