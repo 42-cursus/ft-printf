@@ -20,6 +20,10 @@ OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
+test:
+	@${CC} -o lol.out tests.c $(SRC)
+	./lol.out | cat -e
+
 $(NAME): $(OBJ)
 	${AR} ${ARFLAGS} $(NAME) $(OBJ)
 
@@ -33,6 +37,6 @@ fclean: clean
 	$(RM) $(NAME)
 
 re: fclean
-	make all
+	$(MAKE) all
 
 .PHONY: all clean fclean re
