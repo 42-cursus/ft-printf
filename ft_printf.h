@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/23 16:33:47 by croy              #+#    #+#             */
-/*   Updated: 2022/11/29 13:52:26 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/01 10:02:11 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,5 @@ size_t	print_addr(long unsigned addr, char *base, int start);
 size_t	print_nbr(int nbr, char *base);
 size_t	print_hex(unsigned int nbr, char *base);
 size_t	print_unsigned(unsigned int nbr);
-
 
 #endif

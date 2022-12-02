@@ -1,6 +1,7 @@
-NAME = libftprintf.a
-HEADER = ft_printf.h
-LIBFT_DIR = libft
+NAME := libftprintf.a
+HEADER := ft_printf.h
+LIBFT_DIR := libft
+LIBFT_NAME := libft.h
 
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
@@ -20,14 +21,15 @@ OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
-test:
-	@${CC} -o lol.out tests.c $(SRC)
-	./lol.out | cat -e
+test: $(NAME)
+	@${CC} -o lol.out tests.c $(NAME)
+	./lol.out
+	$(RM) lol.out
 
 $(NAME): $(OBJ)
 	${AR} ${ARFLAGS} $(NAME) $(OBJ)
 
-%.o: %.c Makefile ${HEADER}
+%.o: %.c Makefile ${HEADER} $(LIBFT_DIR)/$(LIBFT_NAME)
 	$(CC) $(CFLAGS) -o $@ -c $<
 
 clean:
