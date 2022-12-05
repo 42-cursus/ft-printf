@@ -6,11 +6,27 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/28 17:02:44 by croy              #+#    #+#             */
-/*   Updated: 2022/12/01 10:47:53 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/05 10:49:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+/**
+ * @brief gets the length of a string 's'
+ *
+ * @param s string to get the length of
+ * @return size_t length of string
+ */
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 
 static int	check_type(const char format, va_list arg)
 {
