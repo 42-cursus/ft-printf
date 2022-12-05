@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/29 11:01:40 by croy              #+#    #+#             */
-/*   Updated: 2022/12/02 14:49:01 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/12/05 10:46:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	main(void)
 	int		nbr = -10;
 	void	*ptr = str;
 
-	//ft_printf("\nmine: %c %s %d %i %u %p %x %X %% %", 'p', "lol", UINT_MAX, 42069, INT_MIN, &str, LONG_MAX, LONG_MIN);
-	//   printf("\nreal: %c %s %d %i %u %p %x %X %% %", 'p', "lol", UINT_MAX, 42069, INT_MIN, &str, LONG_MAX, LONG_MIN);
-	printf(NULL);
+	ft_printf("mine: %c %s %d %i %u %p %x %X %% %\n", 'p', "lol", UINT_MAX, 42069, INT_MIN, &str, LONG_MAX, LONG_MIN);
+	   printf("real: %c %s %d %i %u %p %x %X %% %\n", 'p', "lol", UINT_MAX, 42069, INT_MIN, &str, LONG_MAX, LONG_MIN);
+	//printf(NULL);
 	////printf("\n");
 	//printf("\nmine: taille : %d\n", ft_printf("123456789%"));
 	//printf("\ttaille : %d\n\n", printf("real : 123456789%"));
