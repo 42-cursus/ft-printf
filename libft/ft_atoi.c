@@ -44,3 +44,14 @@ int	ft_atoi(const char *str)
 	}
 	return ((int) result);
 }
+
+#include <stdio.h>
+int	main(void)
+{
+	const char str[] = "-000000000000000000000009223372858947475809";
+
+	printf("\nReal:\n\treturn\t= %d\n", atoi(str));
+	printf("\nMine:\n\treturn\t= %d", ft_atoi(str));
+
+	return (0);
+}
