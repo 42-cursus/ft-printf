@@ -1,13 +1,13 @@
 NAME := libftprintf.a
 HEADER := ft_printf.h
 
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror
-AR = ar
-ARFLAGS = -rcs
-RM = rm -rf
+CC := gcc
+CFLAGS := -Wall -Wextra -Werror
+AR := ar
+ARFLAGS := -rcs
+RM := rm -rf
 
-SRC = ft_printf.c \
+SRC := ft_printf.c \
 	print_addr.c \
 	print_hex.c \
 	print_nbr.c \
